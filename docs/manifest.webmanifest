@@ -6,7 +6,7 @@
   "scope": "/solar-tracker/",
   "display": "standalone",
   "background_color": "#0f1419",
-  "theme_color": "#f5a623",
+  "theme_color": "#0f1419",
   "icons": [
     {
       "src": "logo-192.png",
@@ -25,6 +25,12 @@
       "sizes": "741x741",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "logo-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

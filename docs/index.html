@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Solar-Tracker - Soll vs. Ist für deine PV-Anlage</title>
-  <meta name="description" content="Selbst-gehostete Web-App, die den realen PV-Ertrag mit dem Jahres-Soll vergleicht. Daten aus Home Assistant, Fronius Solar.web oder manueller Eingabe.">
+  <title>Solar-Tracker - Actual vs. target for your solar plant</title>
+  <meta name="description" content="Self-hosted web app that compares real PV yield against your annual targets and tracks payback, self-consumption and grid bills. Data from Home Assistant, Fronius Solar.web or manual entry.">
   <meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
-  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="canonical" href="https://xenofex7.github.io/solar-tracker/">
@@ -16,15 +16,17 @@
   <meta property="og:description" content="Self-hosted dashboard comparing actual vs. target solar yield. Pulls daily PV data from Home Assistant or Fronius Solar.web, or accepts manual entry.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://xenofex7.github.io/solar-tracker/">
-  <meta property="og:image" content="https://xenofex7.github.io/solar-tracker/screenshots/dashboard-overview-dark.png">
-  <meta property="og:image:alt" content="Solar-Tracker dashboard - KPIs and monthly comparison">
+  <meta property="og:image" content="https://xenofex7.github.io/solar-tracker/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Solar-Tracker overview - production, finance and self-consumption KPIs">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Solar-Tracker - Actual vs. target for your solar plant">
   <meta name="twitter:description" content="Self-hosted dashboard comparing actual vs. target solar yield. Pulls daily PV data from Home Assistant or Fronius Solar.web, or accepts manual entry.">
-  <meta name="twitter:image" content="https://xenofex7.github.io/solar-tracker/screenshots/dashboard-overview-dark.png">
-  <meta name="twitter:image:alt" content="Solar-Tracker dashboard - KPIs and monthly comparison">
+  <meta name="twitter:image" content="https://xenofex7.github.io/solar-tracker/og-image.png">
+  <meta name="twitter:image:alt" content="Solar-Tracker overview - production, finance and self-consumption KPIs">
   <link rel="alternate" type="text/markdown" href="llms.txt" title="llms.txt">
   <link rel="stylesheet" href="style.css">
   <script defer src="https://umami.pac-build.ch/script.js" data-website-id="7e96bae5-fed9-44f2-88c2-8b3f433cc9d7"></script>
@@ -42,7 +44,7 @@
     "license": "https://github.com/xenofex7/solar-tracker/blob/main/LICENSE",
     "codeRepository": "https://github.com/xenofex7/solar-tracker",
     "programmingLanguage": ["Python", "JavaScript"],
-    "image": "https://xenofex7.github.io/solar-tracker/screenshots/dashboard-overview-dark.png",
+    "image": "https://xenofex7.github.io/solar-tracker/screenshots/overview-dark.png",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -84,7 +86,7 @@
         <img class="hero-logo" src="logo.png" alt="" width="260" height="260">
       </picture>
       <h1>
-        <span data-de>Soll vs. Ist für deine PV-Anlage</span>
+        <span data-de>Soll vs. Ist für Deine PV-Anlage</span>
         <span data-en>Actual vs. target for your solar plant</span>
       </h1>
       <p class="tagline">
@@ -106,74 +108,74 @@
         <div class="slides" data-slides>
           <figure class="slide" data-slide>
             <picture>
-              <source srcset="screenshots/dashboard-overview-light.webp" type="image/webp" media="(prefers-color-scheme: light)">
-              <source srcset="screenshots/dashboard-overview-light.png" media="(prefers-color-scheme: light)">
-              <source srcset="screenshots/dashboard-overview-dark.webp" type="image/webp">
-              <img src="screenshots/dashboard-overview-dark.png" alt="Dashboard - KPIs and monthly comparison" loading="lazy">
+              <source srcset="screenshots/overview-light.webp" type="image/webp" media="(prefers-color-scheme: light)">
+              <source srcset="screenshots/overview-light.png" media="(prefers-color-scheme: light)">
+              <source srcset="screenshots/overview-dark.webp" type="image/webp">
+              <img src="screenshots/overview-dark.png" alt="Overview - production, finance and self-consumption KPIs" width="3440" height="2544" loading="lazy">
             </picture>
             <figcaption>
-              <span data-en>Dashboard - KPIs and monthly comparison</span>
-              <span data-de>Dashboard - KPIs und Monatsvergleich</span>
+              <span data-en>Overview - production, finance and self-consumption KPIs</span>
+              <span data-de>Übersicht - Kennzahlen zu Produktion, Finanzen und Eigenverbrauch</span>
             </figcaption>
           </figure>
           <figure class="slide" data-slide>
             <picture>
-              <source srcset="screenshots/dashboard-charts-light.webp" type="image/webp" media="(prefers-color-scheme: light)">
-              <source srcset="screenshots/dashboard-charts-light.png" media="(prefers-color-scheme: light)">
-              <source srcset="screenshots/dashboard-charts-dark.webp" type="image/webp">
-              <img src="screenshots/dashboard-charts-dark.png" alt="Payback chart and yearly distributions" loading="lazy">
+              <source srcset="screenshots/production-light.webp" type="image/webp" media="(prefers-color-scheme: light)">
+              <source srcset="screenshots/production-light.png" media="(prefers-color-scheme: light)">
+              <source srcset="screenshots/production-dark.webp" type="image/webp">
+              <img src="screenshots/production-dark.png" alt="Production - daily output with 7-day average, heatmap and day quality" width="3440" height="2544" loading="lazy">
             </picture>
             <figcaption>
-              <span data-en>Payback projection, distributions, year comparison</span>
-              <span data-de>Amortisations-Prognose, Verteilungen, Jahresvergleich</span>
+              <span data-en>Production - daily output with 7-day average, heatmap and day quality</span>
+              <span data-de>Produktion - Tageswerte mit 7-Tage-Mittel, Heatmap und Tagesqualität</span>
             </figcaption>
           </figure>
           <figure class="slide" data-slide>
             <picture>
-              <source srcset="screenshots/settings-investment-light.webp" type="image/webp" media="(prefers-color-scheme: light)">
-              <source srcset="screenshots/settings-investment-light.png" media="(prefers-color-scheme: light)">
-              <source srcset="screenshots/settings-investment-dark.webp" type="image/webp">
-              <img src="screenshots/settings-investment-dark.png" alt="Settings - Investment costs" loading="lazy">
+              <source srcset="screenshots/finance-light.webp" type="image/webp" media="(prefers-color-scheme: light)">
+              <source srcset="screenshots/finance-light.png" media="(prefers-color-scheme: light)">
+              <source srcset="screenshots/finance-dark.webp" type="image/webp">
+              <img src="screenshots/finance-dark.png" alt="Finances - payback projection and electricity costs with vs. without PV" width="3440" height="2544" loading="lazy">
             </picture>
             <figcaption>
-              <span data-en>Settings - Investment costs</span>
-              <span data-de>Einstellungen - Anlagekosten</span>
+              <span data-en>Finances - payback projection and electricity costs with vs. without PV</span>
+              <span data-de>Finanzen - Amortisations-Prognose und Stromkosten mit vs. ohne PV</span>
             </figcaption>
           </figure>
           <figure class="slide" data-slide>
             <picture>
-              <source srcset="screenshots/settings-electricity-light.webp" type="image/webp" media="(prefers-color-scheme: light)">
-              <source srcset="screenshots/settings-electricity-light.png" media="(prefers-color-scheme: light)">
-              <source srcset="screenshots/settings-electricity-dark.webp" type="image/webp">
-              <img src="screenshots/settings-electricity-dark.png" alt="Settings - Electricity bills (import/export)" loading="lazy">
+              <source srcset="screenshots/energy-light.webp" type="image/webp" media="(prefers-color-scheme: light)">
+              <source srcset="screenshots/energy-light.png" media="(prefers-color-scheme: light)">
+              <source srcset="screenshots/energy-dark.webp" type="image/webp">
+              <img src="screenshots/energy-dark.png" alt="Grid & energy - energy flows and self-consumption per billing period" width="3440" height="2544" loading="lazy">
             </picture>
             <figcaption>
-              <span data-en>Settings - Electricity bills (import/export)</span>
-              <span data-de>Einstellungen - Stromrechnungen (Bezug/Rücklieferung)</span>
+              <span data-en>Grid & energy - energy flows and self-consumption per billing period</span>
+              <span data-de>Netz & Energie - Energieflüsse und Eigenverbrauch pro Abrechnungsperiode</span>
             </figcaption>
           </figure>
           <figure class="slide" data-slide>
             <picture>
-              <source srcset="screenshots/settings-targets-light.webp" type="image/webp" media="(prefers-color-scheme: light)">
-              <source srcset="screenshots/settings-targets-light.png" media="(prefers-color-scheme: light)">
-              <source srcset="screenshots/settings-targets-dark.webp" type="image/webp">
-              <img src="screenshots/settings-targets-dark.png" alt="Settings - Monthly targets" loading="lazy">
+              <source srcset="screenshots/compare-light.webp" type="image/webp" media="(prefers-color-scheme: light)">
+              <source srcset="screenshots/compare-light.png" media="(prefers-color-scheme: light)">
+              <source srcset="screenshots/compare-dark.webp" type="image/webp">
+              <img src="screenshots/compare-dark.png" alt="Comparisons - year-on-year, specific yield and previous-year band" width="3440" height="2544" loading="lazy">
             </picture>
             <figcaption>
-              <span data-en>Settings - Monthly targets</span>
-              <span data-de>Einstellungen - Monatliche Sollwerte</span>
+              <span data-en>Comparisons - year-on-year, specific yield and previous-year band</span>
+              <span data-de>Vergleiche - Jahresvergleich, spezifischer Ertrag und Vorjahresband</span>
             </figcaption>
           </figure>
           <figure class="slide" data-slide>
             <picture>
-              <source srcset="screenshots/settings-production-light.webp" type="image/webp" media="(prefers-color-scheme: light)">
-              <source srcset="screenshots/settings-production-light.png" media="(prefers-color-scheme: light)">
-              <source srcset="screenshots/settings-production-dark.webp" type="image/webp">
-              <img src="screenshots/settings-production-dark.png" alt="Settings - Production entries" loading="lazy">
+              <source srcset="screenshots/settings-light.webp" type="image/webp" media="(prefers-color-scheme: light)">
+              <source srcset="screenshots/settings-light.png" media="(prefers-color-scheme: light)">
+              <source srcset="screenshots/settings-dark.webp" type="image/webp">
+              <img src="screenshots/settings-dark.png" alt="Settings - investment and operating costs" width="3440" height="2544" loading="lazy">
             </picture>
             <figcaption>
-              <span data-en>Settings - Daily production entries</span>
-              <span data-de>Einstellungen - Tagesproduktion</span>
+              <span data-en>Settings - investment and operating costs</span>
+              <span data-de>Einstellungen - Investitions- und Betriebskosten</span>
             </figcaption>
           </figure>
         </div>
@@ -208,15 +210,15 @@
         <div class="feature">
           <h3><span data-de>Datenquellen</span><span data-en>Data sources</span></h3>
           <p>
-            <span data-de>Tagesertrag aus Home Assistant (Long-Term Statistics via WebSocket) oder direkt aus der Fronius Solar.web Cloud API. Quelle per Dropdown wählen, nachträgliches Backfill über Jahre, optional automatischer Sync der letzten 3 Monate beim Öffnen des Dashboards.</span>
-            <span data-en>Daily yield from Home Assistant (Long-Term Statistics via WebSocket) or straight from the Fronius Solar.web cloud API. Pick the source from a dropdown, multi-year back-fill on demand, optional auto-sync of the last 3 months when opening the dashboard.</span>
+            <span data-de>Tagesertrag aus Home Assistant (Long-Term Statistics via WebSocket) oder direkt aus der Fronius Solar.web Cloud API. Quelle per Dropdown wählen, nachträgliches Backfill über Jahre, optional automatischer Sync der letzten 3 Monate beim Öffnen des Dashboards und ein nächtlicher Home-Assistant-Sync um 03:15.</span>
+            <span data-en>Daily yield from Home Assistant (Long-Term Statistics via WebSocket) or straight from the Fronius Solar.web cloud API. Pick the source from a dropdown, multi-year back-fill on demand, optional auto-sync of the last 3 months when opening the dashboard and a nightly Home Assistant sync at 03:15.</span>
           </p>
         </div>
         <div class="feature">
           <h3><span data-de>Finanz-KPIs</span><span data-en>Financial KPIs</span></h3>
           <p>
-            <span data-de>Investition, Ertrag bisher, Fortschritt, Amortisationsdatum, effektiver Strompreis und Eigenverbrauchsquote.</span>
-            <span data-en>Investment, revenue to date, progress, payback date, effective electricity price and self-consumption rate.</span>
+            <span data-de>Investition, Ertrag bisher, Fortschritt, Amortisationsdatum, Rendite p.a., Stromgestehungskosten (LCOE), Betriebskosten, effektiver Strompreis und Eigenverbrauchsquote.</span>
+            <span data-en>Investment, revenue to date, progress, payback date, annual return, levelized cost of electricity (LCOE), operating costs, effective electricity price and self-consumption rate.</span>
           </p>
         </div>
         <div class="feature">
@@ -229,8 +231,8 @@
         <div class="feature">
           <h3><span data-de>Visualisierungen</span><span data-en>Visualisations</span></h3>
           <p>
-            <span data-de>Heatmap, Tagesproduktion mit 7-Tage-Schnitt, Spez. Ertrag, Jahresvergleich, Energieflüsse, Finanzfluss.</span>
-            <span data-en>Heatmap, daily output with 7-day average, specific yield, year-on-year, energy flows, financial flows.</span>
+            <span data-de>Heatmap, Tagesproduktion mit 7-Tage-Schnitt, Jahresend-Prognose, Spez. Ertrag, Jahresvergleich, Energieflüsse, Finanzfluss. Jedes Jahr einzeln, alles gesamt oder rollierend die letzten 12 Monate.</span>
+            <span data-en>Heatmap, daily output with 7-day average, year-end forecast, specific yield, year-on-year, energy flows, financial flows. Per calendar year, all-time or as a rolling last 12 months.</span>
           </p>
         </div>
         <div class="feature">
@@ -245,6 +247,13 @@
           <p>
             <span data-de>Optionale Benutzerkonten mit zwei Rollen (Admin, Read-only). Frische Installationen starten ohne Passwort und loggen automatisch ein; sobald ein Passwort gesetzt ist, gilt klassischer Login mit 30-Tage-Session.</span>
             <span data-en>Optional user accounts with two roles (admin, read-only). Fresh installs start without a password and auto-login; once any password is set, classic login with a 30-day session kicks in.</span>
+          </p>
+        </div>
+        <div class="feature">
+          <h3><span data-de>API & MCP-Server</span><span data-en>API & MCP server</span></h3>
+          <p>
+            <span data-de>JSON-API mit API-Tokens (Bearer) oder HTTP Basic Auth. Dazu ein MCP-Server mit 26 Tools und 4 Prompts, damit KI-Assistenten Daten abfragen, Stromrechnungen erfassen und Berichte erstellen können.</span>
+            <span data-en>JSON API with API tokens (Bearer) or HTTP Basic Auth. Plus an MCP server with 26 tools and 4 prompts, so AI assistants can query data, file electricity bills and write reports.</span>
           </p>
         </div>
       </div>
@@ -276,7 +285,12 @@
       </p>
 
       <p style="margin: 12px 0 0; color: var(--muted); font-size: 14px;">
-        <span data-de>Anonyme Instanz-Telemetrie (Version, zufällige Instanz-ID) ist standardmäßig aktiv. Mit <code>TELEMETRY_ENABLED=false</code> in der <code>.env</code> deaktivieren.</span>
+        <span data-de>Der zweite Dienst <code>solar-tracker-sync</code> synchronisiert jede Nacht aus Home Assistant. Wer aus Solar.web oder von Hand synchronisiert, entfernt ihn aus der <code>docker-compose.yml</code>.</span>
+        <span data-en>The second service, <code>solar-tracker-sync</code>, syncs from Home Assistant every night. Drop it from <code>docker-compose.yml</code> if you sync from Solar.web or by hand.</span>
+      </p>
+
+      <p style="margin: 12px 0 0; color: var(--muted); font-size: 14px;">
+        <span data-de>Anonyme Instanz-Telemetrie (Version, zufällige Instanz-ID) ist standardmässig aktiv. Mit <code>TELEMETRY_ENABLED=false</code> in der <code>.env</code> deaktivieren.</span>
         <span data-en>Anonymous instance telemetry (version, random instance ID) is on by default. Set <code>TELEMETRY_ENABLED=false</code> in <code>.env</code> to opt out.</span>
       </p>
     </section>
@@ -356,7 +370,7 @@
         if (i !== index) update(i);
       }, { passive: true });
 
-      document.addEventListener('keydown', function (e) {
+      slider.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowLeft') go(index - 1);
         else if (e.key === 'ArrowRight') go(index + 1);
       });

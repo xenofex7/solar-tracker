@@ -6,8 +6,9 @@
   --muted: #8a9aac;
   --accent: #f5a623;
   --accent-hover: #ffb733;
+  --accent-text: #f5a623;
   --header-bg: rgba(15, 20, 25, 0.85);
-  --code-comment: #6b7a8a;
+  --code-comment: #8494a6;
   --code-string: #4caf50;
   --code-text: #d4dce3;
   --shot-stripe: rgba(255, 255, 255, 0.02);
@@ -25,8 +26,9 @@
     --muted: #5c6b7a;
     --accent: #e09300;
     --accent-hover: #c47c00;
+    --accent-text: #946000;
     --header-bg: #ffffff;
-    --code-comment: #8a9aac;
+    --code-comment: #5f6e7d;
     --code-string: #2e7d32;
     --code-text: #2a3340;
     --shot-stripe: rgba(0, 0, 0, 0.04);
@@ -60,7 +62,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-a { color: var(--accent); text-decoration: none; }
+a { color: var(--accent-text); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
@@ -88,7 +90,7 @@ header {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 700;
   font-size: 18px;
 }
@@ -118,7 +120,7 @@ header {
 
 .lang button.active {
   background: var(--accent);
-  color: var(--bg);
+  color: #1a2029;
 }
 
 main { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad-x); }
@@ -174,7 +176,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad-x); }
   color: var(--text);
   border-color: var(--border);
 }
-.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent-text); }
 
 section { padding: 60px 0; border-top: 1px solid var(--border); }
 
@@ -206,7 +208,7 @@ section .lead {
 .feature h3 {
   margin: 0 0 6px;
   font-size: 16px;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .feature p { margin: 0; color: var(--muted); font-size: 14px; }
@@ -323,7 +325,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
 pre code { color: var(--code-text); }
 .tok-c { color: var(--code-comment); }
-.tok-k { color: var(--accent); }
+.tok-k { color: var(--accent-text); }
 .tok-s { color: var(--code-string); }
 
 .kv {
@@ -346,7 +348,7 @@ footer {
 }
 
 footer a { color: var(--muted); }
-footer a:hover { color: var(--accent); }
+footer a:hover { color: var(--accent-text); }
 
 [data-lang-de] [data-en], [data-lang-en] [data-de] { display: none; }
 

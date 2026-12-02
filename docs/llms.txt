@@ -14,16 +14,18 @@
 - Docker image: `ghcr.io/xenofex7/solar-tracker:latest` (semver tags also published).
 - Compose file: https://raw.githubusercontent.com/xenofex7/solar-tracker/main/docker-compose.yml
 - Env example: https://raw.githubusercontent.com/xenofex7/solar-tracker/main/.env.example
-- Required env (pick at least one source): `HA_URL` + `HA_TOKEN` + `HA_ENTITY_ID` for Home Assistant, or `SOLARWEB_ACCESS_KEY_ID` + `SOLARWEB_ACCESS_KEY_VALUE` for Fronius Solar.web (Premium account required).
+- Optional sync env: `HA_URL` + `HA_TOKEN` + `HA_ENTITY_ID` for Home Assistant, or `SOLARWEB_ACCESS_KEY_ID` + `SOLARWEB_ACCESS_KEY_VALUE` for Fronius Solar.web (Premium account required). Without either, production is entered by hand.
+- The compose file also starts `solar-tracker-sync`, a sidecar that runs `scripts/sync_ha.py` every night at 03:15 for the last 3 days. Drop it if you sync from Solar.web or by hand.
 
 ## Features
 
-- Monthly actual vs. target dashboard with deviation, cumulative line and YTD KPIs.
+- Monthly actual vs. target dashboard with deviation, cumulative line, YTD KPIs and a year-end forecast. Every view works per calendar year, all-time or as a rolling last 12 months.
 - Calendar heatmap, daily series with 7-day rolling average, year-on-year comparison, specific yield (kWh/kWp).
-- Financial KPIs: investment, revenue to date, progress, payback date, effective electricity price, self-consumption rate, savings vs. no PV.
+- Financial KPIs: investment, revenue to date, progress, payback date, annual return, levelized cost of electricity (LCOE), operating costs, effective electricity price, self-consumption rate, savings vs. no PV.
 - Quarterly grid billing capture (import and export), prorated across months.
 - Sync sources are pluggable: Home Assistant via WebSocket using `recorder/statistics_during_period` (period `day`, types `change`), or Fronius Solar.web via the `swqapi` cloud API (`/pvsystems/{id}/aggrdata`). The active source is picked from a Settings dropdown and persisted; the same dropdown drives both manual sync and the optional auto-sync of the last 3 months when the dashboard is opened.
 - UI in DE, EN, FR, IT, ES; configurable currency and locale-aware number formatting; light and dark mode.
-- Optional user accounts with two roles (`admin`, `readonly`). Fresh installs start passwordless with auto-login; setting any password switches to classic session login (30-day sliding window). HTTP Basic Auth on `/api/*` for scripted read-only access. Offline `scripts/manage_users.py` CLI for lockout recovery.
+- Optional user accounts with two roles (`admin`, `readonly`). Fresh installs start passwordless with auto-login; setting any password switches to classic session login (30-day sliding window). HTTP Basic Auth and API tokens (Bearer) on `/api/*` for scripted access. Offline `scripts/manage_users.py` CLI for lockout recovery.
+- MCP server (`mcp_server/`) with 26 tools and 4 prompts so AI assistants can query data, file grid bills and manage settings through the API.
 - Anonymous instance telemetry (daily heartbeat with version and a random instance ID) on by default; opt out with `TELEMETRY_ENABLED=false`.
 
