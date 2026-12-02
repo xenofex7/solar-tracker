@@ -8,6 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Added
 - The year selector has a new "Last 12 months" option that shows the rolling year from one year ago up to today (e.g. 03.12.2025 to 02.12.2026) instead of a calendar year. KPIs, monthly and cumulative charts, the heatmap, top days and day quality all follow that window; the monthly charts show the partial first and last month as separate bars labelled with the year. Targets are prorated to the days inside the window, so they add up to exactly one annual target. Grid and self-consumption figures use the 12 billing months starting with the window's first month, because bills are allocated per calendar month.
 
+### Security
+- `POST /api/settings` only accepts the known setting keys. Before, any key could be written, including `session_secret`, which lets anyone who sets it forge a session cookie after the next restart.
+- Write endpoints require a JSON body with `Content-Type: application/json` and answer 415 otherwise. They used to parse any body as JSON, so a plain HTML form on a foreign website could post to them, without any login while the instance runs in zero-config mode.
+- The login no longer redirects to another site when `next` starts with `//` or `/\`.
+
+### Fixed
+- Dates for production, costs, grid bills and the commissioning date must be plain `YYYY-MM-DD`. Values like `20260601` or `2026-06-01T12:00` were stored as they came, counted the same day twice and broke the dashboard with an error 500.
+- `inf` and `nan` are rejected as kWh, amounts, targets and prices instead of breaking the summary with an error 500 or invalid JSON.
+
 ## [2.6.6] - 2026-11-26
 ### Changed
 - Routine dependency updates: requests 2.34.2, click 8.5.1, charset-normalizer 3.5.3, packaging 26.3, python-dotenv 1.2.4, MarkupSafe 3.0.4 and websocket-client 1.9.2. Dependency updates are now proposed by Renovate through the shared `xenofex7/renovate-config` preset.
