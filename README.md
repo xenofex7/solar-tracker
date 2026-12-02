@@ -30,18 +30,18 @@ entry**. Targets are monthly kWh goals from the plant planning.
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/dashboard-overview-light.png" alt="Dashboard overview" width="800">
+  <img src="docs/screenshots/overview-light.png" alt="Overview" width="800">
 </p>
 <p align="center">
-  <img src="docs/screenshots/dashboard-charts-light.png" alt="Dashboard charts" width="800">
+  <img src="docs/screenshots/finance-light.png" alt="Finances" width="800">
 </p>
 <p align="center">
-  <img src="docs/screenshots/settings-targets-light.png" alt="Monthly targets" width="400">
-  <img src="docs/screenshots/settings-production-light.png" alt="Production sync" width="400">
+  <img src="docs/screenshots/production-light.png" alt="Production" width="400">
+  <img src="docs/screenshots/energy-light.png" alt="Grid and energy" width="400">
 </p>
 <p align="center">
-  <img src="docs/screenshots/settings-electricity-light.png" alt="Electricity prices" width="400">
-  <img src="docs/screenshots/settings-investment-light.png" alt="Investment settings" width="400">
+  <img src="docs/screenshots/compare-light.png" alt="Comparisons" width="400">
+  <img src="docs/screenshots/settings-light.png" alt="Investment and operating costs" width="400">
 </p>
 
 ## Quick start
