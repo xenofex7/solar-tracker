@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Solar-Tracker - Actual vs. target for your solar plant</title>
-  <meta name="description" content="Self-hosted web app that compares real PV yield against your annual targets and tracks payback, self-consumption and grid bills. Data from Home Assistant, Fronius Solar.web or manual entry.">
+  <title>Solar-Tracker - Self-hosted PV dashboard for Home Assistant</title>
+  <meta name="description" content="Self-hosted dashboard that compares real PV yield against your targets and tracks payback, self-consumption and grid bills. Home Assistant, Fronius or manual.">
   <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="canonical" href="https://xenofex7.github.io/solar-tracker/">
   <meta property="og:site_name" content="Solar-Tracker">
-  <meta property="og:title" content="Solar-Tracker - Actual vs. target for your solar plant">
+  <meta property="og:title" content="Solar-Tracker - Self-hosted PV dashboard for Home Assistant">
   <meta property="og:description" content="Self-hosted dashboard comparing actual vs. target solar yield. Pulls daily PV data from Home Assistant or Fronius Solar.web, or accepts manual entry.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://xenofex7.github.io/solar-tracker/">
@@ -23,7 +23,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Solar-Tracker - Actual vs. target for your solar plant">
+  <meta name="twitter:title" content="Solar-Tracker - Self-hosted PV dashboard for Home Assistant">
   <meta name="twitter:description" content="Self-hosted dashboard comparing actual vs. target solar yield. Pulls daily PV data from Home Assistant or Fronius Solar.web, or accepts manual entry.">
   <meta name="twitter:image" content="https://xenofex7.github.io/solar-tracker/og-image.png">
   <meta name="twitter:image:alt" content="Solar-Tracker overview - production, finance and self-consumption KPIs">
@@ -44,7 +44,25 @@
     "license": "https://github.com/xenofex7/solar-tracker/blob/main/LICENSE",
     "codeRepository": "https://github.com/xenofex7/solar-tracker",
     "programmingLanguage": ["Python", "JavaScript"],
-    "image": "https://xenofex7.github.io/solar-tracker/screenshots/overview-dark.png",
+    "image": "https://xenofex7.github.io/solar-tracker/og-image.png",
+    "screenshot": [
+      "https://xenofex7.github.io/solar-tracker/screenshots/overview-dark.png",
+      "https://xenofex7.github.io/solar-tracker/screenshots/production-dark.png",
+      "https://xenofex7.github.io/solar-tracker/screenshots/finance-dark.png",
+      "https://xenofex7.github.io/solar-tracker/screenshots/energy-dark.png"
+    ],
+    "featureList": [
+      "Actual vs. target PV yield per month, cumulative and as a year-end forecast",
+      "Calendar year, all-time or rolling last 12 months",
+      "Payback date, annual return and levelized cost of electricity",
+      "Self-consumption, self-sufficiency and effective electricity price from grid bills",
+      "Home Assistant and Fronius Solar.web sync",
+      "JSON API and MCP server for AI assistants",
+      "German, English, French, Italian and Spanish"
+    ],
+    "downloadUrl": "https://github.com/xenofex7/solar-tracker/pkgs/container/solar-tracker",
+    "isAccessibleForFree": true,
+    "inLanguage": ["en", "de"],
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -62,13 +80,13 @@
     <div class="nav-inner">
       <a class="brand" href="#top">
         <picture>
-          <img src="logo.png" alt="" width="36" height="36">
+          <img src="logo-296.webp" alt="" width="36" height="36">
         </picture>
         <span>Solar-Tracker</span>
       </a>
       <nav class="nav-links">
-        <a href="#features"><span data-de>Funktionen</span><span data-en>Features</span></a>
-        <a href="#install"><span data-de>Installation</span><span data-en>Install</span></a>
+        <a href="#features"><span data-de lang="de">Funktionen</span><span data-en>Features</span></a>
+        <a href="#install"><span data-de lang="de">Installation</span><span data-en>Install</span></a>
         <a href="https://github.com/xenofex7/solar-tracker" target="_blank" rel="noopener">GitHub</a>
         <span class="lang" role="group" aria-label="Language / Sprache">
           <button type="button" data-set-lang="en" class="active">EN</button>
@@ -81,24 +99,24 @@
   <main id="top">
     <section class="section hero">
       <picture>
-        <img class="hero-logo" src="logo.png" alt="" width="148" height="148">
+        <img class="hero-logo" src="logo-296.webp" alt="" width="148" height="148">
       </picture>
       <h1>
-        <span data-de>Soll vs. Ist<br><span class="gradient">für Deine PV-Anlage.</span></span>
+        <span data-de lang="de">Soll vs. Ist<br><span class="gradient">für Deine PV-Anlage.</span></span>
         <span data-en>Actual vs. target<br><span class="gradient">for your solar plant.</span></span>
       </h1>
-      <p class="lead"><span data-de>Selbst-gehostetes Dashboard, das den realen PV-Ertrag mit dem Jahres-Soll vergleicht. Daten aus Home Assistant, Fronius Solar.web oder manueller Eingabe. SQLite, Docker, fertig.</span><span data-en>Self-hosted dashboard that compares real PV yield against your annual targets. Data from Home Assistant, Fronius Solar.web or manual entry. SQLite, Docker, done.</span></p>
+      <p class="lead"><span data-de lang="de">Selbst-gehostetes Dashboard, das den realen PV-Ertrag mit dem Jahres-Soll vergleicht. Daten aus Home Assistant, Fronius Solar.web oder manueller Eingabe. SQLite, Docker, fertig.</span><span data-en>Self-hosted dashboard that compares real PV yield against your annual targets. Data from Home Assistant, Fronius Solar.web or manual entry. SQLite, Docker, done.</span></p>
       <div class="actions">
-        <a class="button button-primary" href="https://github.com/xenofex7/solar-tracker" target="_blank" rel="noopener"><span data-de>Auf GitHub ansehen</span><span data-en>View on GitHub</span></a>
-        <a class="button button-secondary" href="#install"><span data-de>Schnellstart</span><span data-en>Quick start</span></a>
+        <a class="button button-primary" href="https://github.com/xenofex7/solar-tracker" target="_blank" rel="noopener"><span data-de lang="de">Auf GitHub ansehen</span><span data-en>View on GitHub</span></a>
+        <a class="button button-secondary" href="#install"><span data-de lang="de">Schnellstart</span><span data-en>Quick start</span></a>
       </div>
-      <p class="meta"><span data-de>Kostenlos und Open Source &middot; Docker-Image auf GHCR &middot; 5 Sprachen</span><span data-en>Free and open source &middot; Docker image on GHCR &middot; 5 languages</span></p>
+      <p class="meta"><span data-de lang="de">Kostenlos und Open Source &middot; Docker-Image auf GHCR &middot; 5 Sprachen</span><span data-en>Free and open source &middot; Docker image on GHCR &middot; 5 languages</span></p>
       <div class="hero-shot">
       <picture>
         <source srcset="screenshots/overview-light.webp" type="image/webp" media="(prefers-color-scheme: light)">
         <source srcset="screenshots/overview-light.png" media="(prefers-color-scheme: light)">
         <source srcset="screenshots/overview-dark.webp" type="image/webp">
-        <img src="screenshots/overview-dark.png" alt="Solar-Tracker overview with production, finance and self-consumption KPIs and the monthly actual vs. target chart" width="3440" height="2544">
+        <img src="screenshots/overview-dark.png" alt="Solar-Tracker overview with production, finance and self-consumption KPIs and the monthly actual vs. target chart" width="3440" height="2544" fetchpriority="high">
       </picture>
       </div>
     </section>
@@ -106,13 +124,13 @@
     <section class="section" id="features">
       <div class="split">
         <div class="split-text">
-          <p class="eyebrow"><span data-de>Produktion</span><span data-en>Production</span></p>
-          <h2><span data-de>Sieh, wo Deine Anlage steht.</span><span data-en>See where your plant stands.</span></h2>
-          <p><span data-de>Tagesertrag aus Home Assistant, Fronius Solar.web oder manueller Eingabe, gemessen an Deinen monatlichen Sollwerten.</span><span data-en>Daily yield from Home Assistant, Fronius Solar.web or manual entry, measured against your monthly targets.</span></p>
+          <p class="eyebrow"><span data-de lang="de">Produktion</span><span data-en>Production</span></p>
+          <h2><span data-de lang="de">Sieh, wo Deine Anlage steht.</span><span data-en>See where your plant stands.</span></h2>
+          <p><span data-de lang="de">Tagesertrag aus Home Assistant, Fronius Solar.web oder manueller Eingabe, gemessen an Deinen monatlichen Sollwerten.</span><span data-en>Daily yield from Home Assistant, Fronius Solar.web or manual entry, measured against your monthly targets.</span></p>
           <ul>
-          <li><span data-de>Soll vs. Ist pro Monat, kumuliert und als Jahresend-Prognose</span><span data-en>Actual vs. target per month, cumulative and as a year-end forecast</span></li>
-          <li><span data-de>Kalender-Heatmap, 7-Tage-Mittel, Tagesqualität und Top-Tage</span><span data-en>Calendar heatmap, 7-day average, day quality and top days</span></li>
-          <li><span data-de>Pro Kalenderjahr, gesamt oder rollierend die letzten 12 Monate</span><span data-en>Per calendar year, all-time or the rolling last 12 months</span></li>
+          <li><span data-de lang="de">Soll vs. Ist pro Monat, kumuliert und als Jahresend-Prognose</span><span data-en>Actual vs. target per month, cumulative and as a year-end forecast</span></li>
+          <li><span data-de lang="de">Kalender-Heatmap, 7-Tage-Mittel, Tagesqualität und Top-Tage</span><span data-en>Calendar heatmap, 7-day average, day quality and top days</span></li>
+          <li><span data-de lang="de">Pro Kalenderjahr, gesamt oder rollierend die letzten 12 Monate</span><span data-en>Per calendar year, all-time or the rolling last 12 months</span></li>
           </ul>
         </div>
         <div class="stack">
@@ -135,13 +153,13 @@
     <section class="section">
       <div class="split reverse">
         <div class="split-text">
-          <p class="eyebrow"><span data-de>Finanzen</span><span data-en>Finances</span></p>
-          <h2><span data-de>Wisse, wann sie sich rechnet.</span><span data-en>Know when it pays off.</span></h2>
-          <p><span data-de>Investitions- und Betriebskosten einmal erfassen. Solar-Tracker bewertet jede kWh und rechnet das Amortisationsdatum hoch.</span><span data-en>Enter investment and operating costs once. Solar-Tracker values every kWh and projects the payback date.</span></p>
+          <p class="eyebrow"><span data-de lang="de">Finanzen</span><span data-en>Finances</span></p>
+          <h2><span data-de lang="de">Wisse, wann sie sich rechnet.</span><span data-en>Know when it pays off.</span></h2>
+          <p><span data-de lang="de">Investitions- und Betriebskosten einmal erfassen. Solar-Tracker bewertet jede kWh und rechnet das Amortisationsdatum hoch.</span><span data-en>Enter investment and operating costs once. Solar-Tracker values every kWh and projects the payback date.</span></p>
           <ul>
-          <li><span data-de>Ertrag bisher, Fortschritt und Amortisationsdatum</span><span data-en>Revenue to date, progress and payback date</span></li>
-          <li><span data-de>Rendite p.a. und Stromgestehungskosten (LCOE)</span><span data-en>Annual return and levelized cost of electricity (LCOE)</span></li>
-          <li><span data-de>Förderbeiträge wie Pronovo als negative Kosten</span><span data-en>Subsidies such as Pronovo as negative costs</span></li>
+          <li><span data-de lang="de">Ertrag bisher, Fortschritt und Amortisationsdatum</span><span data-en>Revenue to date, progress and payback date</span></li>
+          <li><span data-de lang="de">Rendite p.a. und Stromgestehungskosten (LCOE)</span><span data-en>Annual return and levelized cost of electricity (LCOE)</span></li>
+          <li><span data-de lang="de">Förderbeiträge wie Pronovo als negative Kosten</span><span data-en>Subsidies such as Pronovo as negative costs</span></li>
           </ul>
         </div>
         <div class="stack">
@@ -164,13 +182,13 @@
     <section class="section">
       <div class="split">
         <div class="split-text">
-          <p class="eyebrow"><span data-de>Netz &amp; Energie</span><span data-en>Grid &amp; energy</span></p>
-          <h2><span data-de>Jede kWh verbucht.</span><span data-en>Every kWh accounted for.</span></h2>
-          <p><span data-de>Bezugs- und Rücklieferungsrechnungen erfassen. Eigenverbrauch, Autarkie und effektiver Strompreis ergeben sich automatisch.</span><span data-en>Capture your import and export invoices. Self-consumption, self-sufficiency and the effective electricity price follow automatically.</span></p>
+          <p class="eyebrow"><span data-de lang="de">Netz &amp; Energie</span><span data-en>Grid &amp; energy</span></p>
+          <h2><span data-de lang="de">Jede kWh verbucht.</span><span data-en>Every kWh accounted for.</span></h2>
+          <p><span data-de lang="de">Bezugs- und Rücklieferungsrechnungen erfassen. Eigenverbrauch, Autarkie und effektiver Strompreis ergeben sich automatisch.</span><span data-en>Capture your import and export invoices. Self-consumption, self-sufficiency and the effective electricity price follow automatically.</span></p>
           <ul>
-          <li><span data-de>Energieflüsse pro Abrechnungsperiode</span><span data-en>Energy flows per billing period</span></li>
-          <li><span data-de>Tarifverlauf für Bezug und Rücklieferung</span><span data-en>Tariff trend for import and export</span></li>
-          <li><span data-de>Ersparnis gegenüber einem Haushalt ohne PV</span><span data-en>Savings compared to a household without PV</span></li>
+          <li><span data-de lang="de">Energieflüsse pro Abrechnungsperiode</span><span data-en>Energy flows per billing period</span></li>
+          <li><span data-de lang="de">Tarifverlauf für Bezug und Rücklieferung</span><span data-en>Tariff trend for import and export</span></li>
+          <li><span data-de lang="de">Ersparnis gegenüber einem Haushalt ohne PV</span><span data-en>Savings compared to a household without PV</span></li>
           </ul>
         </div>
       <picture>
@@ -184,91 +202,91 @@
 
     <section class="section">
       <div class="section-head">
-        <p class="eyebrow"><span data-de>Und sonst</span><span data-en>Everything else</span></p>
-        <h2><span data-de>Kleine App, alle Details.</span><span data-en>Small app, all the details.</span></h2>
-        <p><span data-de>Ein Container, eine SQLite-Datei, kein Cloud-Konto.</span><span data-en>One container, one SQLite file, no cloud account.</span></p>
+        <p class="eyebrow"><span data-de lang="de">Und sonst</span><span data-en>Everything else</span></p>
+        <h2><span data-de lang="de">Kleine App, alle Details.</span><span data-en>Small app, all the details.</span></h2>
+        <p><span data-de lang="de">Ein Container, eine SQLite-Datei, kein Cloud-Konto.</span><span data-en>One container, one SQLite file, no cloud account.</span></p>
       </div>
       <div class="grid">
     <div class="card">
       <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
-      <h3><span data-de>Datenquellen</span><span data-en>Data sources</span></h3>
-      <p><span data-de>Home Assistant (Long-Term Statistics via WebSocket), Fronius Solar.web Cloud API oder manuelle Eingabe, mit Backfill über Jahre.</span><span data-en>Home Assistant (Long-Term Statistics via WebSocket), the Fronius Solar.web cloud API or manual entry, with multi-year back-fill.</span></p>
+      <h3><span data-de lang="de">Datenquellen</span><span data-en>Data sources</span></h3>
+      <p><span data-de lang="de">Home Assistant (Long-Term Statistics via WebSocket), Fronius Solar.web Cloud API oder manuelle Eingabe, mit Backfill über Jahre.</span><span data-en>Home Assistant (Long-Term Statistics via WebSocket), the Fronius Solar.web cloud API or manual entry, with multi-year back-fill.</span></p>
     </div>
     <div class="card">
       <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
-      <h3><span data-de>Nächtlicher Sync</span><span data-en>Nightly sync</span></h3>
-      <p><span data-de>Der Dienst <code>solar-tracker-sync</code> holt jede Nacht um 03:15 die letzten 3 Tage aus Home Assistant. Dazu optional ein Sync beim Öffnen.</span><span data-en>The <code>solar-tracker-sync</code> service pulls the last 3 days from Home Assistant every night at 03:15, plus an optional sync on open.</span></p>
+      <h3><span data-de lang="de">Nächtlicher Sync</span><span data-en>Nightly sync</span></h3>
+      <p><span data-de lang="de">Der Dienst <code>solar-tracker-sync</code> holt jede Nacht um 03:15 die letzten 3 Tage aus Home Assistant. Dazu optional ein Sync beim Öffnen.</span><span data-en>The <code>solar-tracker-sync</code> service pulls the last 3 days from Home Assistant every night at 03:15, plus an optional sync on open.</span></p>
     </div>
     <div class="card">
       <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18"/><path d="M8 2v4"/><path d="M16 2v4"/></svg></div>
-      <h3><span data-de>Monatliche Sollwerte</span><span data-en>Monthly targets</span></h3>
-      <p><span data-de>Sollwerte pro Monat aus der Anlagenplanung, anteilig ab Inbetriebnahme, optional mit Abweichungen für einzelne Jahre.</span><span data-en>Targets per month from your plant planning, prorated from commissioning, with optional overrides for single years.</span></p>
+      <h3><span data-de lang="de">Monatliche Sollwerte</span><span data-en>Monthly targets</span></h3>
+      <p><span data-de lang="de">Sollwerte pro Monat aus der Anlagenplanung, anteilig ab Inbetriebnahme, optional mit Abweichungen für einzelne Jahre.</span><span data-en>Targets per month from your plant planning, prorated from commissioning, with optional overrides for single years.</span></p>
     </div>
     <div class="card">
       <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg></div>
-      <h3><span data-de>Fünf Sprachen</span><span data-en>Five languages</span></h3>
-      <p><span data-de>Deutsch, Englisch, Französisch, Italienisch und Spanisch, mit eigener Währung, Zahlenformat sowie Hell- und Dunkelmodus.</span><span data-en>German, English, French, Italian and Spanish, with your currency, number formatting and light and dark mode.</span></p>
+      <h3><span data-de lang="de">Fünf Sprachen</span><span data-en>Five languages</span></h3>
+      <p><span data-de lang="de">Deutsch, Englisch, Französisch, Italienisch und Spanisch, mit eigener Währung, Zahlenformat sowie Hell- und Dunkelmodus.</span><span data-en>German, English, French, Italian and Spanish, with your currency, number formatting and light and dark mode.</span></p>
     </div>
     <div class="card">
       <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-      <h3><span data-de>Benutzer &amp; Login</span><span data-en>Users &amp; login</span></h3>
-      <p><span data-de>Zwei Rollen (Admin, Read-only). Frische Installationen loggen automatisch ein, mit Passwort gilt klassischer Login mit 30-Tage-Session.</span><span data-en>Two roles (admin, read-only). Fresh installs log in automatically; once a password is set, classic login with a 30-day session applies.</span></p>
+      <h3><span data-de lang="de">Benutzer &amp; Login</span><span data-en>Users &amp; login</span></h3>
+      <p><span data-de lang="de">Zwei Rollen (Admin, Read-only). Frische Installationen loggen automatisch ein, mit Passwort gilt klassischer Login mit 30-Tage-Session.</span><span data-en>Two roles (admin, read-only). Fresh installs log in automatically; once a password is set, classic login with a 30-day session applies.</span></p>
     </div>
     <div class="card">
       <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M14 4l-4 16"/></svg></div>
-      <h3><span data-de>API &amp; MCP-Server</span><span data-en>API &amp; MCP server</span></h3>
-      <p><span data-de>JSON-API mit API-Tokens oder HTTP Basic Auth. Der MCP-Server bietet 26 Tools und 4 Prompts für KI-Assistenten.</span><span data-en>JSON API with API tokens or HTTP Basic Auth. The MCP server offers 26 tools and 4 prompts for AI assistants.</span></p>
+      <h3><span data-de lang="de">API &amp; MCP-Server</span><span data-en>API &amp; MCP server</span></h3>
+      <p><span data-de lang="de">JSON-API mit API-Tokens oder HTTP Basic Auth. Der MCP-Server bietet 26 Tools und 4 Prompts für KI-Assistenten.</span><span data-en>JSON API with API tokens or HTTP Basic Auth. The MCP server offers 26 tools and 4 prompts for AI assistants.</span></p>
     </div>
       </div>
     </section>
 
     <section class="band">
       <div class="band-inner">
-        <p class="eyebrow"><span data-de>Selbst gehostet</span><span data-en>Self-hosted</span></p>
-        <h2><span data-de>Deine Daten bleiben bei Dir.</span><span data-en>Your data stays at home.</span></h2>
-        <p><span data-de>Solar-Tracker läuft auf Deinem eigenen Server oder NAS. Produktionsdaten, Rechnungen und Kosten liegen in einer SQLite-Datei neben dem Container.</span><span data-en>Solar-Tracker runs on your own server or NAS. Production data, bills and costs live in a single SQLite file next to the container.</span></p>
+        <p class="eyebrow"><span data-de lang="de">Selbst gehostet</span><span data-en>Self-hosted</span></p>
+        <h2><span data-de lang="de">Deine Daten bleiben bei Dir.</span><span data-en>Your data stays at home.</span></h2>
+        <p><span data-de lang="de">Solar-Tracker läuft auf Deinem eigenen Server oder NAS. Produktionsdaten, Rechnungen und Kosten liegen in einer SQLite-Datei neben dem Container.</span><span data-en>Solar-Tracker runs on your own server or NAS. Production data, bills and costs live in a single SQLite file next to the container.</span></p>
         <div class="pills">
-          <span class="pill"><span data-de>Selbst gehostet</span><span data-en>Self-hosted</span></span>
+          <span class="pill"><span data-de lang="de">Selbst gehostet</span><span data-en>Self-hosted</span></span>
           <span class="pill">SQLite</span>
           <span class="pill">Docker</span>
-          <span class="pill"><span data-de>MIT-Lizenz</span><span data-en>MIT license</span></span>
-          <span class="pill"><span data-de>Telemetrie abschaltbar</span><span data-en>Telemetry opt-out</span></span>
+          <span class="pill"><span data-de lang="de">MIT-Lizenz</span><span data-en>MIT license</span></span>
+          <span class="pill"><span data-de lang="de">Telemetrie abschaltbar</span><span data-en>Telemetry opt-out</span></span>
         </div>
-        <p class="band-note"><span data-de>Anonyme Instanz-Telemetrie (Version, zufällige Instanz-ID) ist standardmässig aktiv. Mit <code>TELEMETRY_ENABLED=false</code> in der <code>.env</code> deaktivieren.</span><span data-en>Anonymous instance telemetry (version, random instance ID) is on by default. Set <code>TELEMETRY_ENABLED=false</code> in <code>.env</code> to opt out.</span></p>
+        <p class="band-note"><span data-de lang="de">Anonyme Instanz-Telemetrie (Version, zufällige Instanz-ID) ist standardmässig aktiv. Mit <code>TELEMETRY_ENABLED=false</code> in der <code>.env</code> deaktivieren.</span><span data-en>Anonymous instance telemetry (version, random instance ID) is on by default. Set <code>TELEMETRY_ENABLED=false</code> in <code>.env</code> to opt out.</span></p>
       </div>
     </section>
 
     <section class="section" id="install">
       <div class="section-head">
-        <p class="eyebrow"><span data-de>Schnellstart</span><span data-en>Quick start</span></p>
-        <h2><span data-de>Läuft mit Docker.</span><span data-en>Runs on Docker.</span></h2>
-        <p><span data-de>Das Image liegt auf der GitHub Container Registry, die SQLite-Datenbank wird auf den Host gemountet.</span><span data-en>The image is on GitHub Container Registry, the SQLite database is mounted on the host.</span></p>
+        <p class="eyebrow"><span data-de lang="de">Schnellstart</span><span data-en>Quick start</span></p>
+        <h2><span data-de lang="de">Läuft mit Docker.</span><span data-en>Runs on Docker.</span></h2>
+        <p><span data-de lang="de">Das Image liegt auf der GitHub Container Registry, die SQLite-Datenbank wird auf den Host gemountet.</span><span data-en>The image is on GitHub Container Registry, the SQLite database is mounted on the host.</span></p>
       </div>
-<pre><code><span class="tok-c"># <span data-de>docker-compose.yml und .env holen</span><span data-en>fetch docker-compose.yml and .env</span></span>
+<pre><code><span class="tok-c"># <span data-de lang="de">docker-compose.yml und .env holen</span><span data-en>fetch docker-compose.yml and .env</span></span>
 <span class="tok-k">mkdir</span> solar-tracker <span class="tok-k">&amp;&amp;</span> <span class="tok-k">cd</span> solar-tracker
 <span class="tok-k">curl</span> -O https://raw.githubusercontent.com/xenofex7/solar-tracker/main/docker-compose.yml
 <span class="tok-k">curl</span> -O https://raw.githubusercontent.com/xenofex7/solar-tracker/main/.env.example
 <span class="tok-k">mv</span> .env.example .env
 
-<span class="tok-c"># <span data-de>Datenquelle in .env konfigurieren, dann starten:</span><span data-en>configure a data source in .env, then start:</span></span>
+<span class="tok-c"># <span data-de lang="de">Datenquelle in .env konfigurieren, dann starten:</span><span data-en>configure a data source in .env, then start:</span></span>
 <span class="tok-c"># HA_URL, HA_TOKEN, HA_ENTITY_ID</span>
-<span class="tok-c"># <span data-de>oder</span><span data-en>or</span> SOLARWEB_ACCESS_KEY_ID, SOLARWEB_ACCESS_KEY_VALUE</span>
+<span class="tok-c"># <span data-de lang="de">oder</span><span data-en>or</span> SOLARWEB_ACCESS_KEY_ID, SOLARWEB_ACCESS_KEY_VALUE</span>
 <span class="tok-k">docker</span> compose up -d
 </code></pre>
       <ul class="install-notes">
-        <li><span data-de>Die App läuft auf <code>http://localhost:5000</code>, die SQLite-Datenbank liegt in <code>./data</code> auf dem Host.</span><span data-en>The app runs on <code>http://localhost:5000</code>, the SQLite database lives in <code>./data</code> on the host.</span></li>
-        <li><span data-de>Der zweite Dienst <code>solar-tracker-sync</code> synchronisiert jede Nacht aus Home Assistant. Wer aus Solar.web oder von Hand synchronisiert, entfernt ihn aus der <code>docker-compose.yml</code>.</span><span data-en>The second service, <code>solar-tracker-sync</code>, syncs from Home Assistant every night. Drop it from <code>docker-compose.yml</code> if you sync from Solar.web or by hand.</span></li>
+        <li><span data-de lang="de">Die App läuft auf <code>http://localhost:5000</code>, die SQLite-Datenbank liegt in <code>./data</code> auf dem Host.</span><span data-en>The app runs on <code>http://localhost:5000</code>, the SQLite database lives in <code>./data</code> on the host.</span></li>
+        <li><span data-de lang="de">Der zweite Dienst <code>solar-tracker-sync</code> synchronisiert jede Nacht aus Home Assistant. Wer aus Solar.web oder von Hand synchronisiert, entfernt ihn aus der <code>docker-compose.yml</code>.</span><span data-en>The second service, <code>solar-tracker-sync</code>, syncs from Home Assistant every night. Drop it from <code>docker-compose.yml</code> if you sync from Solar.web or by hand.</span></li>
       </ul>
     </section>
 
     <section class="section cta">
       <h2>
-        <span data-de>Bereit für den <span class="gradient">Anlagen-Check?</span></span>
+        <span data-de lang="de">Bereit für den <span class="gradient">Anlagen-Check?</span></span>
         <span data-en>Ready to check <span class="gradient">your plant?</span></span>
       </h2>
-      <p class="lead"><span data-de>Kostenlos und Open Source. Fragen, Fehler und Ideen sind auf GitHub willkommen.</span><span data-en>Free and open source. Questions, bugs and ideas are welcome on GitHub.</span></p>
+      <p class="lead"><span data-de lang="de">Kostenlos und Open Source. Fragen, Fehler und Ideen sind auf GitHub willkommen.</span><span data-en>Free and open source. Questions, bugs and ideas are welcome on GitHub.</span></p>
       <div class="actions">
-        <a class="button button-primary" href="https://github.com/xenofex7/solar-tracker" target="_blank" rel="noopener"><span data-de>Auf GitHub ansehen</span><span data-en>View on GitHub</span></a>
+        <a class="button button-primary" href="https://github.com/xenofex7/solar-tracker" target="_blank" rel="noopener"><span data-de lang="de">Auf GitHub ansehen</span><span data-en>View on GitHub</span></a>
         <a class="button button-secondary" href="https://github.com/xenofex7/solar-tracker/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
       </div>
     </section>
@@ -276,10 +294,10 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <p><span data-de>Solar-Tracker ist Open Source unter der</span><span data-en>Solar-Tracker is open source under the</span> <a href="https://github.com/xenofex7/solar-tracker/blob/main/LICENSE"><span data-de>MIT-Lizenz</span><span data-en>MIT license</span></a>.</p>
+      <p><span data-de lang="de">Solar-Tracker ist Open Source unter der</span><span data-en>Solar-Tracker is open source under the</span> <a href="https://github.com/xenofex7/solar-tracker/blob/main/LICENSE"><span data-de lang="de">MIT-Lizenz</span><span data-en>MIT license</span></a>.</p>
       <p>
         <a href="https://github.com/xenofex7/solar-tracker">GitHub</a>
-        <a href="https://github.com/xenofex7/solar-tracker/issues"><span data-de>Support</span><span data-en>Support</span></a>
+        <a href="https://github.com/xenofex7/solar-tracker/issues"><span data-de lang="de">Support</span><span data-en>Support</span></a>
         <a href="https://github.com/xenofex7/solar-tracker/blob/main/CHANGELOG.md">Changelog</a>
       </p>
     </div>
