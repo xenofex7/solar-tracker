@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [2.7.0] - 2026-12-02
 ### Added
 - The year selector has a new "Last 12 months" option that shows the rolling year from one year ago up to today (e.g. 03.12.2025 to 02.12.2026) instead of a calendar year. KPIs, monthly and cumulative charts, the heatmap, top days and day quality all follow that window; the monthly charts show the partial first and last month as separate bars labelled with the year. Targets are prorated to the days inside the window, so they add up to exactly one annual target. Grid and self-consumption figures use the 12 billing months starting with the window's first month, because bills are allocated per calendar month.
 
@@ -429,7 +431,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Dockerfile and docker compose setup, gunicorn runtime.
 - GitHub Actions workflow that publishes multi-arch images to GHCR.
 
-[Unreleased]: https://github.com/xenofex7/solar-tracker/compare/v2.6.6...HEAD
+[Unreleased]: https://github.com/xenofex7/solar-tracker/compare/v2.7.0...HEAD
 [1.0.0]: https://github.com/xenofex7/solar-tracker/releases/tag/v1.0.0
 [1.0.1]: https://github.com/xenofex7/solar-tracker/releases/tag/v1.0.1
 [1.0.2]: https://github.com/xenofex7/solar-tracker/releases/tag/v1.0.2
@@ -476,3 +478,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 [2.6.4]: https://github.com/xenofex7/solar-tracker/releases/tag/v2.6.4
 [2.6.5]: https://github.com/xenofex7/solar-tracker/releases/tag/v2.6.5
 [2.6.6]: https://github.com/xenofex7/solar-tracker/releases/tag/v2.6.6
+[2.7.0]: https://github.com/xenofex7/solar-tracker/releases/tag/v2.7.0
