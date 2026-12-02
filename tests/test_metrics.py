@@ -540,3 +540,51 @@ def test_degradation_annualizes_over_a_multi_year_span():
     assert deg["to_year"] == 2025
     assert deg["month_count"] == 12
     assert deg["pct_per_year"] == pytest.approx(-10.0, abs=0.01)
+
+
+TODAY = date(2026, 12, 2)
+
+
+def test_rolling_window_spans_one_year_ending_today():
+    assert metrics.rolling_window(TODAY) == (date(2025, 12, 3), TODAY)
+
+
+def test_rolling_window_handles_leap_day():
+    assert metrics.rolling_window(date(2028, 2, 29)) == (date(2027, 3, 1), date(2028, 2, 29))
+
+
+def test_rolling_month_keys_are_chronological():
+    keys = metrics.rolling_month_keys(TODAY)
+    assert keys[0] == (2025, 12)
+    assert keys[-1] == (2026, 12)
+    assert len(keys) == 13
+
+
+def test_rolling_monthly_actual_excludes_days_outside_window():
+    records = _daily("2025-11-01", "2026-12-02", 1.0)
+    out = metrics.monthly_actual(records, metrics.ROLLING, today=TODAY)
+    assert out[0] == 29
+    assert out[-1] == 2
+    assert sum(out) == 365
+
+
+def test_rolling_targets_cover_exactly_one_year():
+    out = metrics.monthly_targets(GENERIC_TARGETS, metrics.ROLLING, today=TODAY)
+    assert sum(out) == pytest.approx(sum(t["kwh"] for t in GENERIC_TARGETS))
+
+
+def test_rolling_targets_prefer_year_specific_values():
+    targets = GENERIC_TARGETS + [{"year": 2026, "month": 6, "kwh": 2000}]
+    out = metrics.monthly_targets(targets, metrics.ROLLING, today=TODAY)
+    assert out[metrics.rolling_month_keys(TODAY).index((2026, 6))] == 2000
+
+
+def test_rolling_targets_respect_later_start_date():
+    out = metrics.monthly_targets(GENERIC_TARGETS, metrics.ROLLING, start_date="2026-06-01", today=TODAY)
+    assert sum(out[:6]) == 0
+
+
+def test_rolling_heatmap_starts_at_window_start():
+    out = metrics.heatmap_data([], metrics.ROLLING, today=TODAY)
+    assert out[0]["date"] == "2025-12-03"
+    assert out[-1]["date"] == "2026-12-02"

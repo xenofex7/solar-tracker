@@ -99,13 +99,19 @@ function localizeMonths(months) {
   return months.map(m => names[m - 1] || m);
 }
 
+function bucketLabels(data) {
+  if (!data.month_keys) return localizeMonths(data.months);
+  const names = window.T?.months_short || [];
+  return data.month_keys.map(([y, m]) => `${names[m - 1] || m} ${String(y).slice(2)}`);
+}
+
 function renderMonthly(data) {
   destroy('monthly');
   const ctx = document.getElementById('chart-monthly');
   charts.monthly = new Chart(ctx, {
     type: 'bar',
     data: {
-      labels: localizeMonths(data.months),
+      labels: bucketLabels(data),
       datasets: [
         { label: window.T?.chart_actual_kwh || 'Actual (kWh)',  data: data.monthly_actual,  backgroundColor: CHART_COLORS.actual },
         { label: window.T?.chart_target_kwh || 'Target (kWh)', data: data.monthly_target, backgroundColor: CHART_COLORS.target },
@@ -125,7 +131,7 @@ function renderDeviation(data) {
   charts.deviation = new Chart(ctx, {
     type: 'bar',
     data: {
-      labels: localizeMonths(data.months),
+      labels: bucketLabels(data),
       datasets: [{ label: window.T?.chart_deviation_pct || 'Deviation %', data: data.deviation_pct, backgroundColor: colors }],
     },
     options: {
@@ -145,7 +151,7 @@ function renderCumulative(data) {
   charts.cumulative = new Chart(ctx, {
     type: 'line',
     data: {
-      labels: localizeMonths(data.months),
+      labels: bucketLabels(data),
       datasets: [
         { label: window.T?.chart_cumulative_actual || 'Actual cumul.',  data: data.cumulative_actual, borderColor: CHART_COLORS.actualLine, backgroundColor: 'rgba(245,166,35,0.15)', fill: true, tension: 0.2 },
         { label: window.T?.chart_cumulative_target || 'Target cumul.', data: data.cumulative_target, borderColor: CHART_COLORS.targetLine, borderDash: [6,4], fill: false, tension: 0.2 },
@@ -197,15 +203,16 @@ function renderHeatmap(data) {
   destroy('heatmap');
   const ctx = document.getElementById('chart-heatmap');
   const maxKwh = Math.max(1, ...data.heatmap.map(d => d.kwh));
+  const [oy, om, od] = (data.heatmap[0]?.date || '1970-01-01').split('-').map(Number);
+  const origin = new Date(oy, om - 1, od);
+  const firstDow = (origin.getDay() + 6) % 7;
   const points = data.heatmap.map(d => {
     // Parse date components locally: new Date('YYYY-MM-DD') is UTC midnight
     // and shifts the day in timezones west of UTC.
     const [yy, mm, dd] = d.date.split('-').map(Number);
     const dt = new Date(yy, mm - 1, dd);
-    const startOfYear = new Date(yy, 0, 1);
-    const dayOfYear = Math.round((dt - startOfYear) / 86400000);
-    const firstDow = (startOfYear.getDay() + 6) % 7;
-    const week = Math.floor((dayOfYear + firstDow) / 7);
+    const dayIndex = Math.round((dt - origin) / 86400000);
+    const week = Math.floor((dayIndex + firstDow) / 7);
     const dow = (dt.getDay() + 6) % 7;
     return { x: week, y: dow, v: d.kwh, date: d.date };
   });
@@ -261,7 +268,7 @@ function renderDistribution(data) {
   charts.distribution = new Chart(ctx, {
     type: 'bar',
     data: {
-      labels: localizeMonths(data.months),
+      labels: bucketLabels(data),
       datasets: [
         { label: `${T.label_min || 'Min'}-${T.label_max || 'Max'}`, data: dist.map(d => d.count ? [d.min, d.max] : null), backgroundColor: 'rgba(138,154,172,0.35)', barPercentage: 0.18, grouped: false, order: 3 },
         { label: 'Q1-Q3', data: dist.map(d => d.count ? [d.q1, d.q3] : null), backgroundColor: CHART_COLORS.actual, barPercentage: 0.55, grouped: false, order: 2 },
@@ -421,7 +428,9 @@ function renderKpis(data) {
     }
   }
 
-  const scopeLabel = s.year === 'all' ? (T.label_total || 'total') : `YTD ${s.year}`;
+  const scopeLabel = s.year === 'all'
+    ? (T.label_total || 'total')
+    : s.year === 'rolling' ? (T.label_rolling || 'last 12 mo.') : `YTD ${s.year}`;
   const production = [
     { label: `${T.kpi_actual || 'Actual'} ${scopeLabel}`, value: fmtKwh(s.ytd_actual) },
     { label: `${T.kpi_target || 'Target'} ${scopeLabel}`, value: fmtKwh(s.ytd_target) },
@@ -658,6 +667,10 @@ function renderTariffTrend(data) {
     const inYear = (b) => b.period_start.slice(0, 4) <= ys && ys <= b.period_end.slice(0, 4);
     imps = imps.filter(inYear);
     exps = exps.filter(inYear);
+  } else if (data.period) {
+    const inPeriod = (b) => b.period_start <= data.period.to && data.period.from <= b.period_end;
+    imps = imps.filter(inPeriod);
+    exps = exps.filter(inPeriod);
   }
   if (!_hideIfEmpty(ctx, imps.length + exps.length > 0)) return;
 

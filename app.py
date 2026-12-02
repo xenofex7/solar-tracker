@@ -936,8 +936,8 @@ def api_grid_delete(bill_id):
 @app.route("/api/summary")
 def api_summary():
     year_param = request.args.get("year", str(date.today().year))
-    if year_param == "all":
-        year = "all"
+    if year_param in ("all", metrics.ROLLING):
+        year = year_param
     else:
         try:
             year = int(year_param)
@@ -1000,6 +1000,10 @@ def api_summary():
         flows = [f for f in flows if f["period_end"] >= start_date]
     if isinstance(year, int):
         flows = [f for f in flows if f["year"] == year]
+    elif year == metrics.ROLLING:
+        grid_months = set(metrics.rolling_month_keys()[:12])
+        flows = [f for f in flows if (f["year"], f["month"]) in grid_months]
+    if year != "all":
         imp_kwh = sum(f["imported_kwh"] for f in flows)
         imp_amt = sum(f["import_cost"] for f in flows)
         exp_kwh = sum(f["exported_kwh"] for f in flows)
@@ -1030,9 +1034,15 @@ def api_summary():
     sc["effective_price_per_kwh"] = round(grid_tot["net_cost"] / consumption, 4) if consumption > 0 else 0.0
     sc["total_consumption_kwh"] = round(consumption, 2)
 
+    rolling_from, rolling_to = metrics.rolling_window()
     return jsonify({
         "year": year,
         "months": list(range(1, 13)),
+        "month_keys": metrics.rolling_month_keys() if year == metrics.ROLLING else None,
+        "period": (
+            {"from": rolling_from.isoformat(), "to": rolling_to.isoformat()}
+            if year == metrics.ROLLING else None
+        ),
         "monthly_actual": [round(v, 2) for v in actual],
         "monthly_target": [round(v, 2) for v in target],
         "deviation_pct": dev,

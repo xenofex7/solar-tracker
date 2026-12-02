@@ -60,8 +60,9 @@ def get_summary(year: int | str = "current") -> dict:
     and effective price per kWh.
 
     Args:
-        year: A year (e.g. 2025), the string "all" for all-time, or
-              "current" (default) to use the current calendar year.
+        year: A year (e.g. 2025), the string "all" for all-time, "rolling"
+              for the last 12 months up to today, or "current" (default)
+              to use the current calendar year.
     """
     if year == "current":
         from datetime import date

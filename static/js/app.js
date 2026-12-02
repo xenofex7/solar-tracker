@@ -14,7 +14,8 @@ async function loadYear(year) {
   if (data.available_years.length) {
     const current = sel.value;
     const allLabel = window.T?.option_all || 'All';
-    const opts = [`<option value="all">${allLabel}</option>`]
+    const rollingLabel = window.T?.option_rolling || 'Last 12 months';
+    const opts = [`<option value="all">${allLabel}</option>`, `<option value="rolling">${rollingLabel}</option>`]
       .concat(data.available_years.map(y => `<option value="${y}">${y}</option>`));
     sel.innerHTML = opts.join('');
     sel.value = current || String(data.year);

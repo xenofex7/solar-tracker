@@ -14,13 +14,39 @@ def _parse(d: str) -> date:
     return date.fromisoformat(d)
 
 
+ROLLING = "rolling"
+
+
 def _is_all(year) -> bool:
     return year is None or year == "all"
 
 
-def filter_year(records: list[dict], year) -> list[dict]:
+def rolling_window(today: date | None = None) -> tuple[date, date]:
+    today = today or date.today()
+    try:
+        year_ago = today.replace(year=today.year - 1)
+    except ValueError:
+        year_ago = today.replace(year=today.year - 1, day=28)
+    return year_ago + timedelta(days=1), today
+
+
+def rolling_month_keys(today: date | None = None) -> list[tuple[int, int]]:
+    start, end = rolling_window(today)
+    return list(_iter_months(start.isoformat(), end.isoformat()))
+
+
+def _month_buckets(year, today: date | None = None):
+    if year == ROLLING:
+        return rolling_month_keys(today), lambda d: (int(d[:4]), int(d[5:7]))
+    return [(None, m) for m in range(1, 13)], lambda d: (None, int(d[5:7]))
+
+
+def filter_year(records: list[dict], year, today: date | None = None) -> list[dict]:
     if _is_all(year):
         return list(records)
+    if year == ROLLING:
+        start, end = (d.isoformat() for d in rolling_window(today))
+        return [r for r in records if start <= r["date"] <= end]
     return [r for r in records if r["date"].startswith(f"{year}-")]
 
 
@@ -28,14 +54,12 @@ def years_in_records(records: list[dict]) -> list[int]:
     return sorted({int(r["date"][:4]) for r in records})
 
 
-def monthly_actual(records: list[dict], year) -> list[float]:
-    totals = [0.0] * 12
-    for r in records:
-        if not _is_all(year) and not r["date"].startswith(f"{year}-"):
-            continue
-        m = int(r["date"][5:7])
-        totals[m - 1] += r["kwh"]
-    return totals
+def monthly_actual(records: list[dict], year, today: date | None = None) -> list[float]:
+    keys, key_of = _month_buckets(year, today)
+    totals = dict.fromkeys(keys, 0.0)
+    for r in filter_year(records, year, today):
+        totals[key_of(r["date"])] += r["kwh"]
+    return list(totals.values())
 
 
 def _eligibility_factor(year: int, month: int, start_date: str | None, today: date | None = None) -> float:
@@ -60,8 +84,17 @@ def monthly_targets(
     multiplier: int = 1,
     start_date: str | None = None,
     years_available: list[int] | None = None,
+    today: date | None = None,
 ) -> list[float]:
     generic = {t["month"]: t["kwh"] for t in targets if t.get("year") is None}
+    if year == ROLLING:
+        specific_by_year = {(t["year"], t["month"]): t["kwh"] for t in targets if t.get("year") is not None}
+        window_start = rolling_window(today)[0].isoformat()
+        lower = max(start_date or window_start, window_start)
+        return [
+            specific_by_year.get((y, m), generic.get(m, 0.0)) * _eligibility_factor(y, m, lower, today)
+            for y, m in rolling_month_keys(today)
+        ]
     if _is_all(year):
         years = years_available or list(range(date.today().year - max(0, multiplier - 1), date.today().year + 1))
         out = [0.0] * 12
@@ -99,12 +132,8 @@ def cumulative(values: list[float]) -> list[float]:
     return out
 
 
-def daily_series(records: list[dict], year) -> list[dict]:
-    if _is_all(year):
-        return sorted(records, key=lambda r: r["date"])
-    in_year = [r for r in records if r["date"].startswith(f"{year}-")]
-    in_year.sort(key=lambda r: r["date"])
-    return in_year
+def daily_series(records: list[dict], year, today: date | None = None) -> list[dict]:
+    return sorted(filter_year(records, year, today), key=lambda r: r["date"])
 
 
 def rolling_avg(values: list[float], window: int = 7) -> list[float | None]:
@@ -118,16 +147,15 @@ def rolling_avg(values: list[float], window: int = 7) -> list[float | None]:
     return out
 
 
-def monthly_distribution(records: list[dict], year) -> list[dict]:
-    buckets: dict[int, list[float]] = defaultdict(list)
-    for r in records:
-        if not _is_all(year) and not r["date"].startswith(f"{year}-"):
-            continue
-        m = int(r["date"][5:7])
-        buckets[m].append(r["kwh"])
+def monthly_distribution(records: list[dict], year, today: date | None = None) -> list[dict]:
+    keys, key_of = _month_buckets(year, today)
+    buckets: dict[tuple, list[float]] = defaultdict(list)
+    for r in filter_year(records, year, today):
+        buckets[key_of(r["date"])].append(r["kwh"])
     result = []
-    for m in range(1, 13):
-        vals = sorted(buckets.get(m, []))
+    for key in keys:
+        m = key[1]
+        vals = sorted(buckets.get(key, []))
         if not vals:
             result.append({"month": m, "min": 0, "q1": 0, "median": 0, "q3": 0, "max": 0, "count": 0})
             continue
@@ -146,9 +174,8 @@ def monthly_distribution(records: list[dict], year) -> list[dict]:
     return result
 
 
-def top_days(records: list[dict], year, n: int = 5) -> list[dict]:
-    pool = list(records) if _is_all(year) else [r for r in records if r["date"].startswith(f"{year}-")]
-    return sorted(pool, key=lambda r: r["kwh"], reverse=True)[:n]
+def top_days(records: list[dict], year, n: int = 5, today: date | None = None) -> list[dict]:
+    return sorted(filter_year(records, year, today), key=lambda r: r["kwh"], reverse=True)[:n]
 
 
 def day_quality_distribution(records: list[dict], year) -> dict:
@@ -262,16 +289,18 @@ def degradation(records: list[dict], kwp: float, min_common_months: int = 6) -> 
     }
 
 
-def heatmap_data(records: list[dict], year) -> list[dict]:
-    if _is_all(year):
-        years = years_in_records(records)
-        if not years:
-            return []
-        year = years[-1]
+def heatmap_data(records: list[dict], year, today: date | None = None) -> list[dict]:
+    if year == ROLLING:
+        d, end = rolling_window(today)
+    else:
+        if _is_all(year):
+            years = years_in_records(records)
+            if not years:
+                return []
+            year = years[-1]
+        d, end = date(year, 1, 1), date(year, 12, 31)
     by_date = {r["date"]: r["kwh"] for r in records}
     out = []
-    d = date(year, 1, 1)
-    end = date(year, 12, 31)
     while d <= end:
         iso = d.isoformat()
         out.append({"date": iso, "kwh": round(by_date.get(iso, 0.0), 2)})
@@ -637,7 +666,7 @@ def summary(records: list[dict], targets: list[dict], year, kwp: float, start_da
         target = monthly_targets(targets, year, start_date=start_date)
         ytd_actual = round(sum(actual), 2)
         ytd_target = round(sum(target), 2)
-        in_scope = [r for r in records if r["date"].startswith(f"{year}-")]
+        in_scope = filter_year(records, year)
 
     delta = round(ytd_actual - ytd_target, 2)
     dev = (delta / ytd_target * 100.0) if ytd_target > 0 else None
