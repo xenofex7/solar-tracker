@@ -1,6 +1,7 @@
 import html
 import json
 import logging
+import math
 import os
 import re
 import time
@@ -10,6 +11,7 @@ from zoneinfo import ZoneInfo, available_timezones
 from dotenv import load_dotenv
 from flask import (
     Flask,
+    abort,
     g,
     jsonify,
     make_response,
@@ -221,10 +223,36 @@ def _start_date() -> str | None:
     if not val:
         return None
     try:
-        datetime.fromisoformat(val)
+        return _iso_date(val)
     except ValueError:
         return None
-    return val
+
+
+_ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def _iso_date(value) -> str:
+    text = str(value or "").strip()
+    if not _ISO_DATE.fullmatch(text):
+        raise ValueError(f"invalid date: {value}")
+    date.fromisoformat(text)
+    return text
+
+
+def _finite_float(value) -> float:
+    number = float(value)
+    if not math.isfinite(number):
+        raise ValueError(f"not a finite number: {value}")
+    return number
+
+
+def _json_object() -> dict:
+    if not request.is_json:
+        abort(make_response(jsonify({"error": "json_required"}), 415))
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        abort(make_response(jsonify({"error": "invalid_json"}), 400))
+    return payload
 
 
 _VALID_USERNAME = re.compile(r"^[a-zA-Z0-9_.-]{2,32}$")
@@ -234,7 +262,7 @@ _VALID_USERNAME = re.compile(r"^[a-zA-Z0-9_.-]{2,32}$")
 def login_page():
     next_url = request.args.get("next") or request.form.get("next") or url_for("dashboard")
     # Don't bounce off-site after login.
-    if not next_url.startswith("/"):
+    if not next_url.startswith("/") or next_url.startswith(("//", "/\\")):
         next_url = url_for("dashboard")
 
     if g.user is not None:
@@ -270,7 +298,7 @@ def api_users_list():
 @app.route("/api/users", methods=["POST"])
 @auth.require_role(auth.ROLE_ADMIN)
 def api_users_create():
-    payload = request.get_json(force=True) or {}
+    payload = _json_object()
     username = (payload.get("username") or "").strip()
     role = (payload.get("role") or "").strip()
     password = payload.get("password") or ""
@@ -302,7 +330,7 @@ def api_users_create():
 @app.route("/api/users/<int:user_id>", methods=["PUT"])
 @auth.require_role(auth.ROLE_ADMIN)
 def api_users_update(user_id):
-    payload = request.get_json(force=True) or {}
+    payload = _json_object()
     target = db.get_user_by_id(user_id)
     if not target:
         return jsonify({"error": "not_found"}), 404
@@ -358,7 +386,7 @@ def api_tokens_list():
 @app.route("/api/tokens", methods=["POST"])
 @auth.require_role(auth.ROLE_ADMIN)
 def api_tokens_create():
-    payload = request.get_json(force=True) or {}
+    payload = _json_object()
     name = (payload.get("name") or "").strip()
     role = (payload.get("role") or "").strip()
     if not name or len(name) > 64:
@@ -397,6 +425,18 @@ def api_users_delete(user_id):
 SYNC_SOURCES = ("home_assistant", "solarweb")
 ENTRIES_PAGE_SIZES = ("25", "50", "100", "all")
 COST_KINDS = ("investment", "operating")
+SETTINGS_KEYS = (
+    "kwp",
+    "price_per_kwh",
+    "import_price_per_kwh",
+    "lifetime_years",
+    "currency",
+    "timezone",
+    "start_date",
+    "sync_source",
+    "auto_sync_on_open",
+    "entries_page_size",
+)
 
 
 def _sync_source() -> str:
@@ -621,14 +661,14 @@ def api_production():
 @app.route("/api/production", methods=["POST"])
 @auth.require_role(auth.ROLE_ADMIN)
 def api_production_post():
-    payload = request.get_json(force=True)
+    payload = _json_object()
     d = payload.get("date")
     kwh = payload.get("kwh")
     if not d or kwh is None:
         return jsonify({"error": "date und kwh erforderlich"}), 400
     try:
-        datetime.fromisoformat(d)
-        kwh = float(kwh)
+        d = _iso_date(d)
+        kwh = _finite_float(kwh)
     except (ValueError, TypeError):
         return jsonify({"error": "ungültiges Format"}), 400
     if kwh < 0:
@@ -652,7 +692,7 @@ def api_targets_get():
 @app.route("/api/targets", methods=["POST"])
 @auth.require_role(auth.ROLE_ADMIN)
 def api_targets_post():
-    payload = request.get_json(force=True)
+    payload = _json_object()
     month = payload.get("month")
     kwh = payload.get("kwh")
     year = payload.get("year")
@@ -660,7 +700,7 @@ def api_targets_post():
         return jsonify({"error": "month und kwh erforderlich"}), 400
     try:
         month = int(month)
-        kwh = float(kwh)
+        kwh = _finite_float(kwh)
         year = int(year) if year not in (None, "", "null") else None
     except (ValueError, TypeError):
         return jsonify({"error": "ungültiges Format"}), 400
@@ -690,7 +730,27 @@ def api_settings_get():
 @auth.require_role(auth.ROLE_ADMIN)
 def api_settings_post():
     from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
-    payload = request.get_json(force=True)
+    payload = _json_object()
+    unknown = sorted(set(payload) - set(SETTINGS_KEYS))
+    if unknown:
+        return jsonify({"error": f"Unbekannte Einstellung: {', '.join(unknown)}"}), 400
+    for key in ("kwp", "price_per_kwh", "import_price_per_kwh"):
+        if key in payload:
+            raw = str(payload[key]).strip()
+            if raw:
+                try:
+                    _finite_float(raw)
+                except ValueError:
+                    return jsonify({"error": f"Ungültige Zahl für {key}"}), 400
+            payload[key] = raw
+    if "start_date" in payload:
+        raw = str(payload["start_date"]).strip()
+        if raw:
+            try:
+                _iso_date(raw)
+            except ValueError:
+                return jsonify({"error": "Ungültiges Startdatum"}), 400
+        payload["start_date"] = raw
     if "timezone" in payload:
         try:
             ZoneInfo(str(payload["timezone"]))
@@ -727,7 +787,7 @@ def api_settings_post():
 @app.route("/api/sync/ha", methods=["POST"])
 @auth.require_role(auth.ROLE_ADMIN)
 def api_sync_ha():
-    payload = request.get_json(force=True) or {}
+    payload = _json_object()
     start = payload.get("from")
     end = payload.get("to") or date.today().isoformat()
     if not start:
@@ -767,7 +827,7 @@ def api_sync_ha():
 @app.route("/api/sync/solarweb", methods=["POST"])
 @auth.require_role(auth.ROLE_ADMIN)
 def api_sync_solarweb():
-    payload = request.get_json(force=True) or {}
+    payload = _json_object()
     start = payload.get("from")
     end = payload.get("to") or date.today().isoformat()
     if not start:
@@ -816,7 +876,7 @@ def api_costs_get():
 @app.route("/api/costs", methods=["POST"])
 @auth.require_role(auth.ROLE_ADMIN)
 def api_costs_post():
-    payload = request.get_json(force=True)
+    payload = _json_object()
     label = (payload.get("label") or "").strip()
     amount = payload.get("amount")
     cdate = payload.get("date") or None
@@ -824,12 +884,12 @@ def api_costs_post():
     if not label or amount is None:
         return jsonify({"error": "label und amount erforderlich"}), 400
     try:
-        amount = float(amount)
+        amount = _finite_float(amount)
     except (TypeError, ValueError):
         return jsonify({"error": "ungültiger Betrag"}), 400
     if cdate:
         try:
-            datetime.fromisoformat(cdate)
+            cdate = _iso_date(cdate)
         except ValueError:
             return jsonify({"error": "ungültiges Datum"}), 400
     if kind not in COST_KINDS:
@@ -841,7 +901,7 @@ def api_costs_post():
 @app.route("/api/costs/<int:cost_id>", methods=["PUT"])
 @auth.require_role(auth.ROLE_ADMIN)
 def api_costs_put(cost_id):
-    payload = request.get_json(force=True)
+    payload = _json_object()
     label = (payload.get("label") or "").strip()
     amount = payload.get("amount")
     cdate = payload.get("date") or None
@@ -851,12 +911,12 @@ def api_costs_put(cost_id):
     if not label or amount is None:
         return jsonify({"error": "label und amount erforderlich"}), 400
     try:
-        amount = float(amount)
+        amount = _finite_float(amount)
     except (TypeError, ValueError):
         return jsonify({"error": "ungültiger Betrag"}), 400
     if cdate:
         try:
-            datetime.fromisoformat(cdate)
+            cdate = _iso_date(cdate)
         except ValueError:
             return jsonify({"error": "ungültiges Datum"}), 400
     if kind is not None and kind not in COST_KINDS:
@@ -885,7 +945,7 @@ def api_grid_get():
 @app.route("/api/grid", methods=["POST"])
 @auth.require_role(auth.ROLE_ADMIN)
 def api_grid_post():
-    payload = request.get_json(force=True)
+    payload = _json_object()
     kind = (payload.get("kind") or "").strip()
     period_start = (payload.get("period_start") or "").strip()
     period_end = (payload.get("period_end") or "").strip()
@@ -893,10 +953,10 @@ def api_grid_post():
     if kind not in ("import", "export"):
         return jsonify({"error": "kind muss 'import' oder 'export' sein"}), 400
     try:
-        datetime.fromisoformat(period_start)
-        datetime.fromisoformat(period_end)
-        kwh = float(payload.get("kwh"))
-        amount = float(payload.get("amount"))
+        period_start = _iso_date(period_start)
+        period_end = _iso_date(period_end)
+        kwh = _finite_float(payload.get("kwh"))
+        amount = _finite_float(payload.get("amount"))
     except (TypeError, ValueError):
         return jsonify({"error": "ungültige Werte"}), 400
     if period_end < period_start or kwh < 0 or amount < 0:
@@ -908,15 +968,15 @@ def api_grid_post():
 @app.route("/api/grid/<int:bill_id>", methods=["PUT"])
 @auth.require_role(auth.ROLE_ADMIN)
 def api_grid_put(bill_id):
-    payload = request.get_json(force=True)
+    payload = _json_object()
     period_start = (payload.get("period_start") or "").strip()
     period_end = (payload.get("period_end") or "").strip()
     invoice_no = (payload.get("invoice_no") or "").strip() or None
     try:
-        datetime.fromisoformat(period_start)
-        datetime.fromisoformat(period_end)
-        kwh = float(payload.get("kwh"))
-        amount = float(payload.get("amount"))
+        period_start = _iso_date(period_start)
+        period_end = _iso_date(period_end)
+        kwh = _finite_float(payload.get("kwh"))
+        amount = _finite_float(payload.get("amount"))
     except (TypeError, ValueError):
         return jsonify({"error": "ungültige Werte"}), 400
     if period_end < period_start or kwh < 0 or amount < 0:

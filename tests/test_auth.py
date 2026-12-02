@@ -490,3 +490,65 @@ def test_api_token_delete(app_ctx):
     client.post("/logout")
     r = client.get("/api/production", headers=_make_auth_bearer(raw))
     assert r.status_code == 401
+
+
+def test_settings_reject_unknown_keys(app_ctx):
+    _app, client, _db = app_ctx
+    before = _db.get_setting("session_secret")
+    r = client.post("/api/settings", json={"session_secret": "attacker"})
+    assert r.status_code == 400
+    assert _db.get_setting("session_secret") == before
+
+
+def test_write_apis_require_json_content_type(app_ctx):
+    _app, client, _db = app_ctx
+    r = client.post(
+        "/api/settings",
+        data='{"currency": "XXX", "pad": "="}',
+        content_type="text/plain",
+    )
+    assert r.status_code == 415
+    assert _db.get_setting("currency") != "XXX"
+
+
+@pytest.mark.parametrize("target", ["//evil.example/x", "/\\evil.example/x", "https://evil.example"])
+def test_login_ignores_offsite_next(app_ctx, target):
+    _app, client, _db = app_ctx
+    r = client.get(f"/login?next={target}", follow_redirects=False)
+    assert r.status_code == 302
+    assert "evil.example" not in r.headers["Location"]
+
+
+@pytest.mark.parametrize("bad", ["20260601", "2026-06-01T12:00", "2026-02-30"])
+def test_production_rejects_non_iso_dates(app_ctx, bad):
+    _app, client, _db = app_ctx
+    r = client.post("/api/production", json={"date": bad, "kwh": 1.0})
+    assert r.status_code == 400
+    assert client.get("/api/summary?year=2026").status_code == 200
+
+
+@pytest.mark.parametrize("bad", ["inf", "-inf", "nan"])
+def test_numbers_must_be_finite(app_ctx, bad):
+    _app, client, _db = app_ctx
+    assert client.post("/api/production", json={"date": "2026-06-01", "kwh": bad}).status_code == 400
+    assert client.post("/api/costs", json={"label": "x", "amount": bad}).status_code == 400
+    assert client.post("/api/targets", json={"month": 6, "kwh": bad}).status_code == 400
+    assert client.post("/api/settings", json={"price_per_kwh": bad}).status_code == 400
+    grid = {"kind": "import", "period_start": "2026-01-01", "period_end": "2026-01-31", "kwh": bad, "amount": 1}
+    assert client.post("/api/grid", json=grid).status_code == 400
+    assert client.get("/api/summary?year=2026").status_code == 200
+
+
+def test_settings_accept_regular_form_values(app_ctx):
+    _app, client, _db = app_ctx
+    r = client.post("/api/settings", json={
+        "kwp": "14.8",
+        "price_per_kwh": "0.12",
+        "import_price_per_kwh": "0",
+        "lifetime_years": "25",
+        "currency": "CHF",
+        "start_date": "",
+        "timezone": "Europe/Zurich",
+    })
+    assert r.status_code == 200
+    assert _db.get_setting("kwp") == "14.8"
