@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- The year selector has a new "Last 12 months" option that shows the rolling year from one year ago up to today (e.g. 03.12.2025 to 02.12.2026) instead of a calendar year. KPIs, monthly and cumulative charts, the heatmap, top days and day quality all follow that window; the monthly charts show the partial first and last month as separate bars labelled with the year. Targets are prorated to the days inside the window, so they add up to exactly one annual target. Grid and self-consumption figures use the 12 billing months starting with the window's first month, because bills are allocated per calendar month.
 
 ## [2.6.6] - 2026-11-26
 ### Changed
