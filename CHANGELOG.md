@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [2.7.1] - 2026-12-02
 ### Fixed
 - `/api/summary` falls back to the current year for years outside 1-9999 instead of failing with an error 500.
 - Saving an empty or malformed timezone such as `../x` is rejected with a clear error instead of an error 500.
@@ -438,7 +440,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Dockerfile and docker compose setup, gunicorn runtime.
 - GitHub Actions workflow that publishes multi-arch images to GHCR.
 
-[Unreleased]: https://github.com/xenofex7/solar-tracker/compare/v2.7.0...HEAD
+[Unreleased]: https://github.com/xenofex7/solar-tracker/compare/v2.7.1...HEAD
 [1.0.0]: https://github.com/xenofex7/solar-tracker/releases/tag/v1.0.0
 [1.0.1]: https://github.com/xenofex7/solar-tracker/releases/tag/v1.0.1
 [1.0.2]: https://github.com/xenofex7/solar-tracker/releases/tag/v1.0.2
@@ -486,3 +488,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 [2.6.5]: https://github.com/xenofex7/solar-tracker/releases/tag/v2.6.5
 [2.6.6]: https://github.com/xenofex7/solar-tracker/releases/tag/v2.6.6
 [2.7.0]: https://github.com/xenofex7/solar-tracker/releases/tag/v2.7.0
+[2.7.1]: https://github.com/xenofex7/solar-tracker/releases/tag/v2.7.1
