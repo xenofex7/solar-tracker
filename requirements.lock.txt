@@ -16,7 +16,7 @@ gunicorn==25.3.0
 idna==3.20
 itsdangerous==2.2.0
 monotonic==1.6
-packaging==26.3
+packaging==26.4
 posthog==3.25.0
 python-dateutil==2.9.0.post0
 python-dotenv==1.2.4
