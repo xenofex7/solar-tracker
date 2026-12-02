@@ -176,11 +176,11 @@ text = re.sub(
 path.write_text(text)
 PY
 
-# docs/index.html: bump softwareVersion in the SoftwareApplication JSON-LD
+# docs-src/index.html: bump softwareVersion in the SoftwareApplication JSON-LD
 python3 - "$new" <<'PY'
 import re, sys, pathlib
 new = sys.argv[1]
-path = pathlib.Path("docs/index.html")
+path = pathlib.Path("docs-src/index.html")
 text = path.read_text()
 new_text, count = re.subn(
     r'("softwareVersion"\s*:\s*")[^"]+(")',
@@ -189,9 +189,10 @@ new_text, count = re.subn(
     count=1,
 )
 if count != 1:
-    print("warning: softwareVersion not found in docs/index.html", file=sys.stderr)
+    print("warning: softwareVersion not found in docs-src/index.html", file=sys.stderr)
 path.write_text(new_text)
 PY
+python3 scripts/build_docs.py
 
 # docs/sitemap.xml: refresh lastmod to today
 python3 - "$today" <<'PY'
@@ -203,9 +204,8 @@ new_text, count = re.subn(
     r"<lastmod>[^<]*</lastmod>",
     f"<lastmod>{today}</lastmod>",
     text,
-    count=1,
 )
-if count != 1:
+if count == 0:
     print("warning: <lastmod> not found in docs/sitemap.xml", file=sys.stderr)
 path.write_text(new_text)
 PY
@@ -244,7 +244,7 @@ if count != 1:
 path.write_text(new_text)
 PY
 
-git add VERSION CHANGELOG.md README.md docs/index.html docs/sitemap.xml \
+git add VERSION CHANGELOG.md README.md docs-src/index.html docs/index.html docs/de/index.html docs/sitemap.xml \
         mcp_server/pyproject.toml mcp_server/src/solar_tracker_mcp/__init__.py
 git commit -m "Release v${new}"
 git tag -a "v${new}" -m "Solar-Tracker v${new}"
@@ -256,7 +256,7 @@ git push origin main "v${new}"
 echo
 echo "Done. GitHub Actions will build and push ghcr.io/xenofex7/solar-tracker:${new}"
 
-# Docs sanity reminder. The release script auto-updates docs/index.html
+# Docs sanity reminder. The release script auto-updates docs-src/index.html
 # (softwareVersion in the JSON-LD) and docs/sitemap.xml (lastmod), but the
 # user-facing copy in docs/ - meta descriptions, OG/Twitter tags, JSON-LD
 # description, hero tagline, install snippet, llms.txt - is hand-written
@@ -274,13 +274,13 @@ awk -v ver="${new}" '
   flag && /^[^[:space:]]/ {print "   " $0}
 ' CHANGELOG.md | head -40
 echo
-echo " Description-shaped spots in docs/index.html (meta/SEO):"
-grep -nE 'meta name="description"|og:description|twitter:description|"description":|"softwareRequirements":' docs/index.html 2>/dev/null \
+echo " Description-shaped spots in docs-src/index.html (meta/SEO):"
+grep -nE 'meta name="description"|og:description|twitter:description|"description":|"softwareRequirements":' docs-src/index.html 2>/dev/null \
   | sed 's/^/   /' \
   | head -10
 echo
-echo " Visible copy in docs/index.html (manual review):"
-grep -nE 'class="tagline"|class="lead"|<h3>' docs/index.html 2>/dev/null \
+echo " Visible copy in docs-src/index.html (manual review):"
+grep -nE 'class="tagline"|class="lead"|<h3>' docs-src/index.html 2>/dev/null \
   | head -10 \
   | sed 's/^/   line /'
 echo
