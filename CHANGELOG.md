@@ -5,6 +5,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Fixed
+- `/api/summary` falls back to the current year for years outside 1-9999 instead of failing with an error 500.
+- Saving an empty or malformed timezone such as `../x` is rejected with a clear error instead of an error 500.
+
+### Security
+- Logout only works via POST. The sidebar button now submits a small form, so a link on a foreign website can no longer log users out.
 
 ## [2.7.0] - 2026-12-02
 ### Added
