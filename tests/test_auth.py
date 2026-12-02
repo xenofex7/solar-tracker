@@ -10,6 +10,7 @@ from __future__ import annotations
 import importlib
 import os
 import tempfile
+from datetime import date
 
 import pytest
 
@@ -552,3 +553,31 @@ def test_settings_accept_regular_form_values(app_ctx):
     })
     assert r.status_code == 200
     assert _db.get_setting("kwp") == "14.8"
+
+
+@pytest.mark.parametrize("year", ["0", "-3", "10000"])
+def test_summary_falls_back_for_out_of_range_year(app_ctx, year):
+    _app, client, _db = app_ctx
+    r = client.get(f"/api/summary?year={year}")
+    assert r.status_code == 200
+    assert r.get_json()["year"] == date.today().year
+
+
+@pytest.mark.parametrize("tz", ["", "../x", "Nope/Zone"])
+def test_settings_reject_invalid_timezone(app_ctx, tz):
+    _app, client, _db = app_ctx
+    assert client.post("/api/settings", json={"timezone": tz}).status_code == 400
+
+
+@pytest.mark.parametrize("body", ["[]", "null", "42"])
+def test_write_apis_reject_non_object_json(app_ctx, body):
+    _app, client, _db = app_ctx
+    for path in ("/api/settings", "/api/production"):
+        r = client.post(path, data=body, content_type="application/json")
+        assert r.status_code == 400
+
+
+def test_logout_requires_post(app_ctx):
+    _app, client, _db = app_ctx
+    assert client.get("/logout").status_code == 405
+    assert client.post("/logout").status_code == 302

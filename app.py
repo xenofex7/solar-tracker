@@ -283,7 +283,7 @@ def login_page():
     )
 
 
-@app.route("/logout", methods=["POST", "GET"])
+@app.route("/logout", methods=["POST"])
 def logout_page():
     auth.logout()
     return redirect(url_for("login_page"))
@@ -754,7 +754,7 @@ def api_settings_post():
     if "timezone" in payload:
         try:
             ZoneInfo(str(payload["timezone"]))
-        except ZoneInfoNotFoundError:
+        except (ZoneInfoNotFoundError, ValueError):
             return jsonify({"error": f"Unbekannte Zeitzone: {payload['timezone']}"}), 400
     if "currency" in payload:
         cur = str(payload["currency"]).strip()
@@ -1002,6 +1002,8 @@ def api_summary():
         try:
             year = int(year_param)
         except ValueError:
+            year = date.today().year
+        if not 1 <= year <= 9999:
             year = date.today().year
     records = db.get_production()
     start_date = _start_date()
