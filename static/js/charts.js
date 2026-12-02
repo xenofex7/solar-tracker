@@ -99,6 +99,11 @@ function localizeMonths(months) {
   return months.map(m => names[m - 1] || m);
 }
 
+function periodLabel(p) {
+  const names = window.T?.months_short || [];
+  return `${names[p.month - 1] || p.month} ${p.year}`;
+}
+
 function bucketLabels(data) {
   if (!data.month_keys) return localizeMonths(data.months);
   const names = window.T?.months_short || [];
@@ -723,7 +728,7 @@ function renderEnergyFlows(data) {
   const ctx = document.getElementById('chart-energy-flows');
   const periods = data.grid?.periods || [];
   if (!_hideIfEmpty(ctx, periods.length > 0)) return;
-  const labels = periods.map(p => p.label);
+  const labels = periods.map(periodLabel);
   charts['energy-flows'] = new Chart(ctx, {
     type: 'bar',
     data: {
@@ -751,7 +756,7 @@ function renderSelfRatio(data) {
   const ctx = document.getElementById('chart-self-ratio');
   const periods = data.grid?.periods || [];
   if (!_hideIfEmpty(ctx, periods.length > 0)) return;
-  const labels = periods.map(p => p.label);
+  const labels = periods.map(periodLabel);
   const values = periods.map(p => p.self_consumption_pct);
   charts['self-ratio'] = new Chart(ctx, {
     type: 'line',
@@ -787,7 +792,7 @@ function renderAutarky(data) {
   charts.autarky = new Chart(ctx, {
     type: 'line',
     data: {
-      labels: periods.map(p => p.label),
+      labels: periods.map(periodLabel),
       datasets: [
         { label: window.T?.chart_autarky_self_sufficiency || 'Self-sufficiency (share of consumption)', data: autarky, borderColor: CHART_COLORS.good, backgroundColor: 'rgba(76,175,80,0.12)', fill: true, tension: 0.25 },
         { label: window.T?.chart_autarky_self_consumption || 'Self-consumption (share of production)', data: periods.map(p => p.self_consumption_pct), borderColor: CHART_COLORS.actualLine, tension: 0.25, fill: false },
@@ -805,7 +810,7 @@ function renderFinanceFlow(data) {
   const ctx = document.getElementById('chart-finance-flow');
   const periods = data.grid?.periods || [];
   if (!_hideIfEmpty(ctx, periods.length > 0)) return;
-  const labels = periods.map(p => p.label);
+  const labels = periods.map(periodLabel);
   charts['finance-flow'] = new Chart(ctx, {
     type: 'bar',
     data: {
@@ -834,7 +839,7 @@ function renderSavingsVsNoPv(data) {
   if (!ctx) return;
   const periods = data.grid?.periods || [];
   if (!_hideIfEmpty(ctx, periods.length > 0)) return;
-  const labels = periods.map(p => p.label);
+  const labels = periods.map(periodLabel);
   const withoutPv = periods.map(p => p.import_cost + p.self_consumption_savings);
   const withPvNet = periods.map(p => Math.max(0, p.import_cost - p.export_credit));
   const savings = periods.map(p => p.self_consumption_savings + p.export_credit);
