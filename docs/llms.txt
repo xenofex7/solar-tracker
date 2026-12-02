@@ -4,6 +4,8 @@
 
 ## Project
 
+- [Website (English)](https://xenofex7.github.io/solar-tracker/): product overview with screenshots.
+- [Website (German)](https://xenofex7.github.io/solar-tracker/de/): the same page in German.
 - [GitHub repository](https://github.com/xenofex7/solar-tracker): source code, issues, releases.
 - [README](https://github.com/xenofex7/solar-tracker/blob/main/README.md): install instructions, configuration, Home Assistant setup.
 - [CHANGELOG](https://github.com/xenofex7/solar-tracker/blob/main/CHANGELOG.md): versioned change history.
