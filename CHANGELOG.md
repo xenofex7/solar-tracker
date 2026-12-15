@@ -5,6 +5,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Changed
+- The Docker image runs on Python 3.15 instead of 3.12.
+- Routine dependency update: idna 3.22.
+- The CI and image build workflows use the current major versions of their GitHub Actions, pinned to commit hashes.
 
 ## [2.7.1] - 2026-12-02
 ### Fixed
