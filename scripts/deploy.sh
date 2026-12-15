@@ -365,12 +365,8 @@ fi
 # immediately. Reuses the shared trigger-watchtower.sh, which sources
 # WATCHTOWER_URL/TOKEN from its own sibling .env. Override the path via the
 # WATCHTOWER_REFRESH env var.
-#
-# Called WITHOUT an image argument on purpose: the ?image= filter is a silent
-# no-op on the running Watchtower version (HTTP 200, nothing pulled). Watchtower
-# updates every container whose image actually changed, so a full sweep is both
-# correct and cheap.
 WATCHTOWER_REFRESH="${WATCHTOWER_REFRESH:-$HOME/Development/docker-hosts/br-docker/trigger-watchtower.sh}"
+WATCHTOWER_IMAGE="ghcr.io/xenofex7/solar-tracker:latest"
 # Give GHCR a moment to settle the :latest pointer after the build push -
 # triggering too early makes Watchtower see no newer image.
 WATCHTOWER_PREDELAY="${WATCHTOWER_PREDELAY:-30}"
@@ -378,7 +374,7 @@ WATCHTOWER_PREDELAY="${WATCHTOWER_PREDELAY:-30}"
 echo
 if [[ "$ci_ok" != true ]]; then
   echo "[skip] CI not confirmed green - not triggering Watchtower."
-  echo "       Once the image is on GHCR: ${WATCHTOWER_REFRESH}"
+  echo "       Once the image is on GHCR: ${WATCHTOWER_REFRESH} ${WATCHTOWER_IMAGE}"
   echo "       (otherwise it goes live on the next 02:00 poll)"
 elif [[ -x "$WATCHTOWER_REFRESH" ]]; then
   if (( WATCHTOWER_PREDELAY > 0 )); then
@@ -386,12 +382,12 @@ elif [[ -x "$WATCHTOWER_REFRESH" ]]; then
     sleep "$WATCHTOWER_PREDELAY"
   fi
   echo "Triggering Watchtower on-demand update…"
-  if "$WATCHTOWER_REFRESH"; then
+  if "$WATCHTOWER_REFRESH" "$WATCHTOWER_IMAGE"; then
     echo "[OK]   Watchtower triggered - new version is rolling out"
   else
     echo "[WARN] Watchtower trigger failed. The release is published and the"
     echo "       image is on GHCR; roll out manually with:"
-    echo "       ${WATCHTOWER_REFRESH}"
+    echo "       ${WATCHTOWER_REFRESH} ${WATCHTOWER_IMAGE}"
     echo "       (otherwise it goes live on the next 02:00 poll)"
   fi
 else
